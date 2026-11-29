@@ -11,6 +11,23 @@ out to matter regardless of what's being built.
 every session: verify, artifacts, project docs, git, decisions, working
 modes (summary), context. Each section points to a guide for the detail.
 
+[global/install.sh](./global/install.sh) - sets up a machine (or updates
+it): copies `global/CLAUDE.md`, `guides/` and `hooks/` into `~/.claude`,
+and merges [global/settings.hooks.json](./global/settings.hooks.json)
+(the hook wiring) into `~/.claude/settings.json` while keeping that
+machine's permissions, model and other hooks. It backs up whatever it
+replaces to `~/.claude/backups/` and is safe to re-run; `--dry-run` only
+shows what would change. On a new machine:
+
+```bash
+git clone https://github.com/DorusvdLinden/Dorus-Claude-Collaboration
+cd Dorus-Claude-Collaboration
+global/install.sh               # Claude rules, guides, hooks
+git/setup-line-endings.sh       # LF line endings (once per machine)
+```
+
+Needs bash (Git Bash on Windows) and node.
+
 [CLAUDE.md](./CLAUDE.md) - this repo's own project rules: what syncs to
 `~/.claude` and how, how to edit the rules, how to test the hooks.
 
@@ -96,9 +113,9 @@ zero-exception rules belong in hooks, not prose):
   next commit without being asked.
 
 `~/.claude` isn't a git repo, so these can't be symlinked in and tracked
-live - this is a manually-synced reference copy, the same pattern as the
-`CLAUDE.md` copy above. After changing a hook, copy the file to (or from)
-`~/.claude/hooks/` to keep the two in sync.
+live - they're copied, the same pattern as the `CLAUDE.md` copy above.
+`global/install.sh` copies them and wires them up; after changing a hook
+here, re-run it (or copy back what changed on the `~/.claude` side).
 
 **Line endings**: [git/](./git/) makes every repo on the machine use LF,
 so commits from Windows stop producing whole-file CRLF diffs and

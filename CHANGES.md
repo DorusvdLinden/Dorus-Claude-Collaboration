@@ -48,3 +48,15 @@ the warnings with `core.safecrlf=false` (hides the symptom only).
   self-resume (`CronCreate`, session-only) so a usage-limit stop doesn't
   end the session. Rejected: a cloud `/schedule` routine (it has no access
   to this machine's files and devices).
+
+## 3. Machine setup from the repo: install.sh + hooks-only settings template (active)
+
+2026-11-29. To use the same setup on another machine, the repo now holds
+everything `~/.claude` needs from it: `global/CLAUDE.md`, `guides/`,
+`hooks/`, and `global/settings.hooks.json` (the hook wiring).
+`global/install.sh` copies them and merges the hooks into settings.json,
+with a backup first; it is safe to re-run.
+
+Rejected: storing the whole `~/.claude/settings.json`. Its permissions list
+is machine-specific (SSH hosts, local paths, one-off commands), and
+copying it would overwrite a machine's own settings.
