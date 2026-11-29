@@ -1,8 +1,8 @@
 # TODO
 
 - **Dorus-Claude-Collaboration**: personal playbook of how Claude works across projects - a short global CLAUDE.md (deployed to ~/.claude) plus on-demand guides, hooks and the git LF line-ending setup.
-- Status (2026-11-29): global rules reviewed and simplified (91 -> ~70 lines, moved to global/CLAUDE.md), branch guard now also covers PowerShell, away mode schedules an hourly self-resume.
-- Next: merge chore/claude-md-review and re-copy to ~/.claude; branches made before the LF sweep pick up LF when they merge main.
+- Status (2026-11-29): simplified global rules deployed (global/CLAUDE.md, branch guard covers PowerShell, Mode 3 hourly self-resume); global/install.sh sets up another machine.
+- Next: try global/install.sh on a second machine; sweep other repos' CLAUDE.md files for the old TODO-summary rule.
 
 ## Open
 

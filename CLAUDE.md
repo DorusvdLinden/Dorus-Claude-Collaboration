@@ -8,11 +8,15 @@ This repo holds the source of files deployed by hand-copy (`~/.claude` is
 not a git repo):
 - `global/CLAUDE.md` -> `~/.claude/CLAUDE.md`
 - `guides/*` -> `~/.claude/guides/`
-- `hooks/*` -> `~/.claude/hooks/` (wired up in `~/.claude/settings.json`)
-- `git/attributes` -> `~/.config/git/attributes`
+- `hooks/*` -> `~/.claude/hooks/`
+- `global/settings.hooks.json` -> the `hooks` part of `~/.claude/settings.json`
+  (the rest of that file is machine-specific and stays out of the repo)
+- `git/attributes` -> `~/.config/git/attributes` (via `git/setup-line-endings.sh`)
 
-After changing one side, ask before re-copying to the other - never sync
-silently. Check with `diff` that both sides match afterwards.
+`global/install.sh` does all but the last in one go (backs up first, merges
+the hooks into settings.json). After changing one side, ask before
+re-syncing the other - never sync silently. `global/install.sh --dry-run`
+shows whether both sides match.
 
 ## Editing the rules
 - `global/CLAUDE.md` is loaded into every session: keep it short. For each
