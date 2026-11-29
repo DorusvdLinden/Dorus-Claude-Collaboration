@@ -1,5 +1,5 @@
 // PreToolUse hook: enforce "branch before editing" from CLAUDE.md.
-// Denies Edit/Write/NotebookEdit outright, and denies Bash only when the
+// Denies Edit/Write/NotebookEdit outright, and denies Bash/PowerShell only when the
 // command is actually a git commit — checked here (not just via the
 // settings.json "if" filter) so an unrelated Bash call is never caught by
 // this hook regardless of how loosely "if" prefix-matches.
@@ -12,7 +12,7 @@
 // repo's branch. For git commit, it's still the session's working directory.
 //
 // Exception: Mode 1 planning artifacts (SPEC.md, plans/<task-name>.md) are
-// explicitly allowed to be written before a branch exists — CLAUDE.md says
+// explicitly allowed to be written before a branch exists — guides/working-modes.md (Mode 1) says
 // "writing planning artifacts themselves ... doesn't count against" the
 // no-edits-until-confirmed rule, and the branch itself is only created once
 // the plan is confirmed. So those specific paths are exempt from this guard.
@@ -34,7 +34,11 @@ process.stdin.on("end", () => {
   const filePath = (data.tool_input && (data.tool_input.file_path || data.tool_input.notebook_path)) || "";
 
   const isEditLike = toolName === "Edit" || toolName === "Write" || toolName === "NotebookEdit";
-  const isGitCommit = toolName === "Bash" && /(^|[;&|]\s*)git\s+commit(\s|$)/.test(command.trim());
+  // PowerShell is the primary shell on Windows; ";" separates commands there too.
+  const isShell = toolName === "Bash" || toolName === "PowerShell";
+  // Matches a commit at the start of any line or after ; & | { ( - so
+  // PowerShell's `if ($?) { git commit ... }` and `git -C dir commit` count too.
+  const isGitCommit = isShell && /(^|[;&|{(]\s*)git\s+(-\S+\s+(\S+\s+)?)*commit(\s|$)/m.test(command.trim());
 
   if (!isEditLike && !isGitCommit) return;
 

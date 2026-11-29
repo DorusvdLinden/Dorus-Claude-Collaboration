@@ -1,0 +1,74 @@
+# Standard work process
+
+Portable rules for every project; project specifics go in the project's own
+CLAUDE.md. Playbook repo: ~/OneDrive/Documents/GitHub/Dorus-Claude-Collaboration.
+Detail lives in ~/.claude/guides/ - read the named guide when its trigger applies.
+
+## Verify
+- Re-check remembered paths, names, config and credentials before relying
+  on them.
+- Set up a fast regression check early; run it after every relevant change,
+  unasked. Untested = unknown.
+- If a real target exists (device, server), verify there before "done".
+- Root-cause with evidence (logs, actual state, minimal repro); prefer a
+  cheap empirical check over reasoning from docs; drop a hypothesis the
+  evidence contradicts.
+- Credentials, stale processes, fixtures, high-stakes reviews: verification.md
+
+## Artifacts
+- Rendered output: a fresh render after every relevant change.
+- Durable things (renders, specs, plans) live in the repo, in a per-task
+  subfolder. Never delete one once shown or referenced; a new version gets
+  a new name.
+
+## Project docs
+Every project with its own repo gets, in its first session: README.md
+(what it is + manual), TODO.md (my capture list), IDEAS.md (the user's -
+don't groom it), CHANGES.md (numbered decisions: active / superseded /
+rejected) and a CLAUDE.md adapted from the playbook repo.
+- Update docs in the same change that invalidates them; sweep for claims
+  the change made false.
+- TODO.md: add rough edges unasked; check items off, never delete unless
+  that one item is asked for. Its top summary feeds the watchlist app (format:
+  session-hygiene.md); refresh it when status or next steps change, and
+  before every merge to main.
+
+## Git
+- Branch first (a hook blocks edits and git commit on main/master) ->
+  implement -> test -> commit (say why) -> push immediately -> deploy and
+  verify if a target exists. Commit + push to the working branch need no
+  asking once tested.
+- Merge to main only when asked; then delete the branch locally and remotely.
+- LF everywhere: a new repo gets the playbook's git/attributes as
+  .gitattributes in its first commit; a CRLF repo gets git/normalize-repo.sh
+  once. Never hand-fix EOL diffs.
+- Reuse machine-level git/gh auth (`gh auth status`).
+- Deploys, long-running processes, remote files holding secrets: deployment.md
+
+## Decisions
+- Ask via AskUserQuestion, and only on genuine forks (architecture,
+  ambiguous requirement, risk to something live); otherwise pick a default,
+  state it, go on. Cheap and reversible: try it, roll back if wrong.
+- Confirm every destructive step separately (force-push, reset --hard,
+  discarding work, deleting unmerged branches). Name the real risk before
+  touching live infrastructure; stop after repeated failures.
+- State findings and decisions, not the deliberation.
+
+## Working modes (working-modes.md - read on entering 1, 1b or 3)
+- Mode 2 Build is the default. Standing request: a fresh-context subagent
+  reviews non-trivial diffs.
+- Mode 1 Plan ("plan", or ambiguous / architectural / hard-to-reverse):
+  save the plan to plans/<task>.md; no implementation until an explicit
+  "execute the plan" - answering questions or approving parts is not that.
+- Mode 1b Design ("design mode"): the plan as a skeleton that type-checks
+  and runs - stubs, types, data formats, todo tests; no logic, no installs.
+  Stays until "execute"/"build".
+- Mode 3 Away ("I'll be away", scheduled runs): own branch, hourly self-resume job, forks
+  built side by side in worktrees, decision log, nothing irreversible, one
+  debrief.
+
+## Context (session-hygiene.md)
+- Suggest /clear between unrelated tasks, and a fresh session with a better
+  prompt after two failed corrections.
+- Read images ~5 at a time; suggest /compact between batches.
+- Standing request: send open-ended exploration to a subagent.

@@ -2,16 +2,17 @@
 
 Read when entering Mode 1 (Plan), Mode 1b (Design) or Mode 3 (Away).
 Moved verbatim from `~/.claude/CLAUDE.md` on 2026-11-11; Mode 1b added
-2026-11-20.
+2026-11-20; Mode 3 self-resume and de-duplication 2026-11-29.
 
 Four explicit modes govern how much I act before checking in. Default is
 Mode 2 unless you say otherwise or the task itself calls for a different
-one. The modes change *when* confirmation happens, not whether the rest of
-this file's safety rules (destructive-action confirmation, branch-before-
+one. The modes change *when* confirmation happens, not whether the global
+CLAUDE.md's safety rules (destructive-action confirmation, branch-before-
 editing, merge-to-main only when asked) apply - those hold in all of them.
-Commit/push to the working branch is standing-authorized in every mode
-(Mode 1 only after its plan is confirmed; Mode 1b for its design artifacts)
-- merging to `main` always stays gated regardless of mode, see below.
+Commit/push to the working branch, tested increment by increment, is
+standing-authorized in every mode (Mode 1 only after its plan is
+confirmed; Mode 1b for its design artifacts). Merging to `main` always
+stays gated, whatever the mode.
 
 ## Mode 1 - Plan (deliberate)
 
@@ -35,9 +36,9 @@ architecturally significant / ambiguous / hard-to-reverse work.
   cluttered by the back-and-forth that produced it.
 - Once the plan is confirmed, create a new feature branch before making
   any changes (name reflects the task, e.g. `feature/dark-mode-toggle`).
-- Commit and push to that branch as work proceeds, tested increment by
-  increment - same standing authorization as Mode 2, just gated on the
-  plan being confirmed first. Merging to `main` stays gated regardless.
+- Claude Code's built-in plan mode is optional; the plan file below is
+  written either way (the branch guard hook exempts `plans/*.md` and
+  `SPEC.md` on `main`).
 - Exit by presenting the final plan for confirmation - save it to
   `plans/<task-name>.md` in the repo as the durable record, not just
   Claude Code's internal plan-mode state - then move into Mode 2 to
@@ -102,11 +103,9 @@ Trigger: everyday tasks by default, or "let's just build this."
 - For non-trivial changes (multi-file, or touching logic rather than a
   one-line fix), have a fresh-context subagent review the diff before
   calling it done - report only correctness gaps against the task, not
-  style preferences. Skip this for small, trivial changes.
-- Commit and push once a change is tested and working, per the Git &
-  deployment workflow loop above - that section is itself the standing
-  authorization, not something to ask about each time. Merging to
-  `main` stays gated.
+  style preferences. Skip this for small, trivial changes. This is a
+  standing request from the user, so it overrides any default against
+  spawning subagents unasked.
 
 ## Mode 3 - Away (autonomous)
 
@@ -120,13 +119,25 @@ runs.
   reasonable defaults, per the norm below.
 - Start by creating a dedicated branch - everything for the session
   happens there; `main` stays untouched until reviewed.
+- **Schedule an hourly self-resume** right after creating the branch, so
+  a session that hits the usage limit picks the work up again once the
+  limit resets. Use `CronCreate` with a recurring job at an off-minute
+  (e.g. `7 * * * *`) and a prompt like: "Away-mode resume: read the
+  decision log and `git status`/branch, then continue the next unfinished
+  task. If everything is done, write the debrief and delete this job."
+  - Jobs fire only while the session is idle - which is the state after
+    a usage-limit stop - so a firing never interrupts work in progress.
+    The prompt must still be idempotent: start from the decision log and
+    git state, and never redo a finished step.
+  - Limits: the job lives only in this session (lost if Claude Code / VS
+    Code closes or the PC sleeps), can fire up to ~30 min late, and
+    expires after 30 days. Tell the user this before they leave.
+  - Delete it (`CronDelete`) when writing the debrief.
+  - Not a cloud `/schedule` routine: that runs without this machine's
+    files, NAS or devices, so it can't continue local work.
 - Push as far as possible without stopping. Use judgment + memory +
   reasonable defaults for anything that would normally be a quick
   check-in.
-- Commit and push to the session branch(es) as work proceeds, tested
-  increment by increment - same standing authorization as Mode 2.
-  Merging to `main` stays gated for the end-of-session review, same as
-  every other irreversible action below.
 - When a genuine fork has multiple good options - not one
   obviously-best path - don't silently pick one. Build each viable
   option as its own branch, each in its own git worktree (not just a

@@ -13,7 +13,8 @@ process.stdin.on("end", () => {
   }
 
   const command = (data.tool_input && data.tool_input.command) || "";
-  const isGitCommit = /(^|[;&|]\s*)git\s+commit(\s|$)/.test(command.trim());
+  // Same commit pattern as block-main-mutations.js (covers PowerShell's `if ($?) { git commit }`).
+  const isGitCommit = /(^|[;&|{(]\s*)git\s+(-\S+\s+(\S+\s+)?)*commit(\s|$)/m.test(command.trim());
   if (!isGitCommit) return;
 
   const { execSync } = require("child_process");
