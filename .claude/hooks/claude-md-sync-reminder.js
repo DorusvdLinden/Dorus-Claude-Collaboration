@@ -1,5 +1,6 @@
-// PostToolUse hook: remind to re-sync ~/.claude/CLAUDE.md after this repo's
-// root CLAUDE.md changes, per "This repo's own maintenance" in CLAUDE.md.
+// PostToolUse hook: remind to re-sync ~/.claude after this repo's
+// global/CLAUDE.md, guides/, hooks/ or git/attributes change, per "Sync with ~/.claude" in
+// this repo's CLAUDE.md.
 let input = "";
 process.stdin.on("data", (chunk) => (input += chunk));
 process.stdin.on("end", () => {
@@ -12,9 +13,10 @@ process.stdin.on("end", () => {
     return;
   }
   const normalized = filePath.replace(/\\/g, "/");
-  if (normalized.endsWith("Dorus-Claude-Collaboration/CLAUDE.md")) {
+  const m = normalized.match(/Dorus-Claude-Collaboration\/(global\/CLAUDE\.md|guides\/[^/]+|hooks\/[^/]+|git\/attributes)$/);
+  if (m) {
     console.log(JSON.stringify({
-      systemMessage: "CLAUDE.md changed here — copy it to ~/.claude/CLAUDE.md to keep the global default in sync?",
+      systemMessage: `${m[1]} changed here - ask whether to copy it to ~/.claude to keep the deployed copy in sync.`,
     }));
   }
 });

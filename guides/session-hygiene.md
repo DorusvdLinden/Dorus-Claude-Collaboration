@@ -20,6 +20,9 @@ on 2026-11-11.
   context pressure. A hook (lint after edit, block writes to a sensitive
   path, a Stop-hook gate on a verification check) is deterministic and
   can't be skipped the way a text instruction can.
+- `/clear`, `/compact` and starting a fresh session are the user's
+  commands - Claude can't run them, so the rules below mean *suggest*
+  them at the right moment (with a short handoff prompt where useful).
 - **Clear context between unrelated tasks (`/clear`).** Don't let one
   session accumulate a second, unrelated task's files and commands on
   top of the first - it degrades performance on both.
@@ -48,10 +51,9 @@ on 2026-11-11.
 
 ## Memory & continuity
 
-- **Persist durable, cross-session facts**: infrastructure access details,
-  key decisions and their rationale, standing preferences the user has
-  stated more than once. Don't persist ephemeral task state or anything
-  easily re-derived by reading the current code.
+(What to persist and how is covered by Claude Code's built-in memory
+instructions; these are the additions.)
+
 - **Keep memory scoped to what's actually reusable.** A fact specific to
   one project's tech stack belongs in that project, not here.
 - **A Mode 3 decision log is session output, not memory.** Only persist
@@ -60,6 +62,26 @@ on 2026-11-11.
   the end-of-session debrief itself.
 
 ## Project documentation (full rules)
+
+- **TODO.md summary** - read by the WatchLists app (`app/github.py`,
+  `parse_summary`) as the project's description and status. Contract: a
+  block of 2-6 lines with no blank line inside, directly under the first
+  `# ` heading (or directly above it). Line 1 = what the app is (an
+  optional `**Name**:` prefix is stripped). A later line must start with
+  `Status` (`Status:` or `Status (YYYY-MM-DD):`). Lines over 300 chars
+  are cut. Standard shape:
+
+  ```markdown
+  # TODO
+
+  - **AppName**: one sentence on what it is and who it's for.
+  - Status (YYYY-MM-DD): what works / where it runs.
+  - Next: the next one or two steps.
+  ```
+
+  Refresh it when status or next steps change, and always before a merge
+  to `main` - not on every commit (every branch editing the same lines
+  makes nearly every merge conflict).
 
 - Add topic-specific docs (`docs/installation.md`, `docs/settings.md`,
   `docs/troubleshooting.md`, etc.) only once a topic outgrows a paragraph
@@ -77,8 +99,8 @@ on 2026-11-11.
 
 ## Origin of `~/.claude/CLAUDE.md`
 
-The global file and these guides are copies of `CLAUDE.md` and `guides/`
-in the Dorus-Claude-Collaboration repo
+The global file and these guides are copies of `global/CLAUDE.md` and
+`guides/` in the Dorus-Claude-Collaboration repo
 (https://github.com/DorusvdLinden/Dorus-Claude-Collaboration); after a
 change there, re-copy both, and vice versa. The full pre-shortening
 version (2026-11-11) is in that repo's git history and at

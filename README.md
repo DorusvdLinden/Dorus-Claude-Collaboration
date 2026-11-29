@@ -6,10 +6,18 @@ out to matter regardless of what's being built.
 
 ## What's here
 
-[CLAUDE.md](./CLAUDE.md) - the rules most tasks need, kept short (~75
-lines) because it is loaded into every session: verify, project docs,
-artifacts, git, decisions, working modes (summary), memory and context.
-Each section points to a guide for the detail.
+[global/CLAUDE.md](./global/CLAUDE.md) - the global rules, deployed as
+`~/.claude/CLAUDE.md`. Kept short (~70 lines) because it is loaded into
+every session: verify, artifacts, project docs, git, decisions, working
+modes (summary), context. Each section points to a guide for the detail.
+
+[CLAUDE.md](./CLAUDE.md) - this repo's own project rules: what syncs to
+`~/.claude` and how, how to edit the rules, how to test the hooks.
+
+Project docs: [TODO.md](./TODO.md) (Claude's capture list, with the
+summary the WatchLists app reads), [IDEAS.md](./IDEAS.md) (the user's),
+[CHANGES.md](./CHANGES.md) (numbered decisions) and [plans/](./plans/)
+(confirmed plans).
 
 [guides/](./guides/) - the situational detail, read on demand when its
 trigger applies (not loaded automatically):
@@ -33,7 +41,7 @@ that folder automatically, which would undo the saving.
 
 ## How to use this
 
-**Starting a new project**: skim `CLAUDE.md` here, copy the sections that
+**Starting a new project**: skim `global/CLAUDE.md` here, copy the sections that
 apply into the new project's own `CLAUDE.md`, and adapt the generic
 guidance into project-specific specifics there (the exact test command, the
 exact deploy target, the exact doc files to keep current). Don't just point
@@ -48,15 +56,19 @@ before adding it; if it can't be stated without naming a specific project's
 details, it probably belongs in that project's `CLAUDE.md` instead, not
 here.
 
-**Global default**: `CLAUDE.md` here is also copied to `~/.claude/CLAUDE.md`,
+**Global default**: `global/CLAUDE.md` is copied to `~/.claude/CLAUDE.md`,
 where Claude Code applies it as the default for every session across every
 project, underneath whatever project-specific `CLAUDE.md` is present, and
 `guides/` is copied to `~/.claude/guides/` (the global file links there).
 After any change here, re-copy both to keep them in sync - when Claude
 changes either side, it asks whether to re-sync the other rather than
-doing it silently. The standing authorizations in `CLAUDE.md` (commit/push,
-branch-before-editing) carry over to every project through that global
-copy, so a project's own `CLAUDE.md` only adds project specifics.
+doing it silently (a project hook in `.claude/` reminds it after edits to
+`global/CLAUDE.md`, `guides/` or `hooks/`). The standing authorizations in
+the global file (commit/push, branch-before-editing) carry over to every
+project through that copy, so a project's own `CLAUDE.md` only adds
+project specifics. Until 2026-11-29 the global text sat in this repo's
+root `CLAUDE.md`; it moved so this repo could have project rules of its
+own (CHANGES #2).
 
 **Global hooks**: [hooks/](./hooks/) holds reference copies of the hooks
 deployed to `~/.claude/hooks/` and wired up in `~/.claude/settings.json`,
@@ -65,7 +77,8 @@ enforcing CLAUDE.md rules that can't be trusted to advisory text alone
 zero-exception rules belong in hooks, not prose):
 
 - `block-main-mutations.js` - blocks `Edit`/`Write`/`NotebookEdit` and
-  `git commit` while the current branch is `main`/`master`, enforcing
+  `git commit` (from the Bash or PowerShell tool) while the current branch
+  is `main`/`master`, enforcing
   "branch before editing" in every mode. For file edits it checks the
   branch of the repo that contains the target file, not the session's
   working directory. A file outside any repo (such as Claude Code's
@@ -74,7 +87,9 @@ zero-exception rules belong in hooks, not prose):
   is still judged by the session's working directory. Exempts Mode 1
   planning artifacts (`SPEC.md`, `plans/<task-name>.md`), which Mode 1
   ([guides/working-modes.md](./guides/working-modes.md)) explicitly
-  allows to be written before a branch exists.
+  allows to be written before a branch exists. Not covered: file
+  changes made by shell commands (`sed -i`, `>`), and a repo with no
+  commits yet.
 - `stage-ideas-md.js` - before every `git commit`, auto-stages `IDEAS.md`
   if it has pending changes, so manual edits made outside a Claude
   session (`IDEAS.md` is the user's own space) always make it into the
