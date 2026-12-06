@@ -36,6 +36,11 @@ summary the WatchLists app reads), [IDEAS.md](./IDEAS.md) (the user's),
 [CHANGES.md](./CHANGES.md) (numbered decisions) and [plans/](./plans/)
 (confirmed plans).
 
+[templates/](./templates/) - starting files: `templates/repo/` is the
+standard doc set for a new repo (README, NOTES, TODO, IDEAS, CHANGES,
+CLAUDE.md). NOTES.md is the project's status page (summary, next steps,
+the user's notes log), read and edited by the HobbyProjectOverview app.
+
 [guides/](./guides/) - the situational detail, read on demand when its
 trigger applies (not loaded automatically):
 

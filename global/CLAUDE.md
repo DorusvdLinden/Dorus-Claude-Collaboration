@@ -23,15 +23,19 @@ Detail lives in ~/.claude/guides/ - read the named guide when its trigger applie
 
 ## Project docs
 Every project with its own repo gets, in its first session: README.md
-(what it is + manual), TODO.md (my capture list), IDEAS.md (the user's -
-don't groom it), CHANGES.md (numbered decisions: active / superseded /
-rejected) and a CLAUDE.md adapted from the playbook repo.
+(what it is + manual), NOTES.md (summary, next steps, log), TODO.md (my
+capture list), IDEAS.md (the user's - don't groom it), CHANGES.md
+(numbered decisions: active / superseded / rejected) and a CLAUDE.md
+adapted from the playbook repo. Starting files: playbook templates/repo/.
+- Read NOTES.md at the start of a session.
 - Update docs in the same change that invalidates them; sweep for claims
   the change made false.
-- TODO.md: add rough edges unasked; check items off, never delete unless
-  that one item is asked for. Its top summary feeds the watchlist app (format:
+- NOTES.md top summary feeds the project overview app (format:
   session-hygiene.md); refresh it when status or next steps change, and
-  before every merge to main.
+  before every merge to main. Its Log is the user's notes: append, don't
+  rewrite. A repo without NOTES.md yet keeps the summary atop TODO.md.
+- TODO.md: add rough edges unasked; check items off, never delete unless
+  that one item is asked for.
 
 ## Git
 - Branch first (a hook blocks edits and git commit on main/master) ->
