@@ -31,8 +31,8 @@ Needs bash (Git Bash on Windows) and node.
 [CLAUDE.md](./CLAUDE.md) - this repo's own project rules: what syncs to
 `~/.claude` and how, how to edit the rules, how to test the hooks.
 
-Project docs: [TODO.md](./TODO.md) (Claude's capture list, with the
-summary the WatchLists app reads), [IDEAS.md](./IDEAS.md) (the user's),
+Project docs: [NOTES.md](./NOTES.md) (summary, next steps, notes log),
+[TODO.md](./TODO.md) (Claude's capture list), [IDEAS.md](./IDEAS.md) (the user's),
 [CHANGES.md](./CHANGES.md) (numbered decisions) and [plans/](./plans/)
 (confirmed plans).
 
