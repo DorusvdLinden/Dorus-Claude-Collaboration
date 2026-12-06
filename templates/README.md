@@ -1,7 +1,7 @@
 # templates
 
-Starting files, copied by hand or by tools (the HobbyProjectOverview app
-creates project repos from `repo/`).
+Starting files, copied by hand or by tools (the planned HobbyProjectOverview
+app will create project repos from `repo/`).
 
 - `repo/` - the standard project docs for a new repo (see the global
   rules, "Project docs"). Replace `<Name>`, `YYYY-MM-DD` and the other

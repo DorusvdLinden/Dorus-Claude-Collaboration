@@ -21,7 +21,7 @@ Rejected: `core.autocrlf=true` (OS-dependent, still leaves CRLF in repos
 that already have it, breaks shell scripts deployed to Linux) and silencing
 the warnings with `core.safecrlf=false` (hides the symptom only).
 
-## 2. Global rules reviewed and simplified; moved to global/CLAUDE.md (active)
+## 2. Global rules reviewed and simplified; moved to global/CLAUDE.md (active; TODO.md summary part superseded by #4)
 
 2026-11-29, plan: [plans/review-global-claude-md.md](plans/review-global-claude-md.md).
 
@@ -68,8 +68,9 @@ repo gets a NOTES.md: the summary block (what / Status / Next, same
 contract as before), a short "Next steps" list and a dated "Log" of the
 user's notes. The HobbyProjectOverview app reads it and commits notes
 typed in the app to it. TODO.md goes back to being only Claude's capture
-list. Claude reads NOTES.md at the start of a session and only appends
-to its Log.
+list. Claude reads NOTES.md at the start of a session and adds to its
+Log only notes the user dictates; the summary's Next line mirrors the
+top of "Next steps".
 
 - `templates/repo/` holds the standard starting files, so new repos (made
   by hand or by the app) start the same way. `.gitattributes` is not

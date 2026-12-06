@@ -64,7 +64,7 @@ instructions; these are the additions.)
 ## Project documentation (full rules)
 
 - **NOTES.md** - the project's status page, read (and written) by the
-  HobbyProjectOverview app. Shape (template: `templates/repo/NOTES.md`
+  HobbyProjectOverview app (planned). Shape (template: `templates/repo/NOTES.md`
   in the playbook repo):
 
   ```markdown
@@ -90,14 +90,19 @@ instructions; these are the additions.)
     when status or next steps change, and always before a merge to
     `main` - not on every commit (every branch editing the same lines
     makes nearly every merge conflict).
-  - **Next steps** are the user-facing plan (one or two near steps);
-    TODO.md stays Claude's longer capture list.
+  - **Next steps** are the user-facing plan; the summary's `Next:` line
+    is its first one or two items, so update both together. TODO.md
+    stays Claude's longer capture list.
   - **Log** holds the user's notes, also typed in the app (which commits
-    them). Append dated entries; never reword or prune earlier ones.
+    them). Claude adds a dated entry only to record a note the user
+    dictates - never its own progress - and never rewords or prunes
+    earlier ones.
   - **Migration**: a repo without NOTES.md keeps the same summary block
     atop TODO.md (the old place, still read by the WatchLists app's
     `parse_summary` until its project features are removed). When a repo
-    gets NOTES.md, the block moves there and leaves TODO.md.
+    gets NOTES.md (in the planned sweep, or when asked), the block moves
+    there and leaves TODO.md. Don't create NOTES.md in an existing repo
+    unasked.
 
 - Add topic-specific docs (`docs/installation.md`, `docs/settings.md`,
   `docs/troubleshooting.md`, etc.) only once a topic outgrows a paragraph

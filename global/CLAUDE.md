@@ -32,8 +32,9 @@ adapted from the playbook repo. Starting files: playbook templates/repo/.
   the change made false.
 - NOTES.md top summary feeds the project overview app (format:
   session-hygiene.md); refresh it when status or next steps change, and
-  before every merge to main. Its Log is the user's notes: append, don't
-  rewrite. A repo without NOTES.md yet keeps the summary atop TODO.md.
+  before every merge to main. Its Log holds the user's notes: add only
+  what the user dictates, never rewrite. An existing repo without
+  NOTES.md keeps the summary atop TODO.md; don't create NOTES.md unasked.
 - TODO.md: add rough edges unasked; check items off, never delete unless
   that one item is asked for.
 
