@@ -13,6 +13,9 @@ not a git repo):
   (the rest of that file is machine-specific and stays out of the repo)
 - `git/attributes` -> `~/.config/git/attributes` (via `git/setup-line-endings.sh`)
 
+`templates/` stays in the repo and is not synced (new repos copy from
+it here).
+
 `global/install.sh` does all but the last in one go (backs up first, merges
 the hooks into settings.json). After changing one side, ask before
 re-syncing the other - never sync silently. `global/install.sh --dry-run`

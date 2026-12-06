@@ -63,25 +63,46 @@ instructions; these are the additions.)
 
 ## Project documentation (full rules)
 
-- **TODO.md summary** - read by the WatchLists app (`app/github.py`,
-  `parse_summary`) as the project's description and status. Contract: a
-  block of 2-6 lines with no blank line inside, directly under the first
-  `# ` heading (or directly above it). Line 1 = what the app is (an
-  optional `**Name**:` prefix is stripped). A later line must start with
-  `Status` (`Status:` or `Status (YYYY-MM-DD):`). Lines over 300 chars
-  are cut. Standard shape:
+- **NOTES.md** - the project's status page, read (and written) by the
+  HobbyProjectOverview app (planned). Shape (template: `templates/repo/NOTES.md`
+  in the playbook repo):
 
   ```markdown
-  # TODO
+  # Notes
 
   - **AppName**: one sentence on what it is and who it's for.
   - Status (YYYY-MM-DD): what works / where it runs.
   - Next: the next one or two steps.
+
+  ## Next steps
+  - [ ] ...
+
+  ## Log
+  ### YYYY-MM-DD
+  Free text.
   ```
 
-  Refresh it when status or next steps change, and always before a merge
-  to `main` - not on every commit (every branch editing the same lines
-  makes nearly every merge conflict).
+  - **Summary contract** (the top block): 2-6 lines with no blank line
+    inside, directly under the first `# ` heading (or directly above
+    it). Line 1 = what the project is (an optional `**Name**:` prefix is
+    stripped). A later line must start with `Status` (`Status:` or
+    `Status (YYYY-MM-DD):`). Lines over 300 chars are cut. Refresh it
+    when status or next steps change, and always before a merge to
+    `main` - not on every commit (every branch editing the same lines
+    makes nearly every merge conflict).
+  - **Next steps** are the user-facing plan; the summary's `Next:` line
+    is its first one or two items, so update both together. TODO.md
+    stays Claude's longer capture list.
+  - **Log** holds the user's notes, also typed in the app (which commits
+    them). Claude adds a dated entry only to record a note the user
+    dictates - never its own progress - and never rewords or prunes
+    earlier ones.
+  - **Migration**: a repo without NOTES.md keeps the same summary block
+    atop TODO.md (the old place, still read by the WatchLists app's
+    `parse_summary` until its project features are removed). When a repo
+    gets NOTES.md (in the planned sweep, or when asked), the block moves
+    there and leaves TODO.md. Don't create NOTES.md in an existing repo
+    unasked.
 
 - Add topic-specific docs (`docs/installation.md`, `docs/settings.md`,
   `docs/troubleshooting.md`, etc.) only once a topic outgrows a paragraph

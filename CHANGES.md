@@ -21,7 +21,7 @@ Rejected: `core.autocrlf=true` (OS-dependent, still leaves CRLF in repos
 that already have it, breaks shell scripts deployed to Linux) and silencing
 the warnings with `core.safecrlf=false` (hides the symptom only).
 
-## 2. Global rules reviewed and simplified; moved to global/CLAUDE.md (active)
+## 2. Global rules reviewed and simplified; moved to global/CLAUDE.md (active; TODO.md summary part superseded by #4)
 
 2026-11-29, plan: [plans/review-global-claude-md.md](plans/review-global-claude-md.md).
 
@@ -60,3 +60,25 @@ with a backup first; it is safe to re-run.
 Rejected: storing the whole `~/.claude/settings.json`. Its permissions list
 is machine-specific (SSH hosts, local paths, one-off commands), and
 copying it would overwrite a machine's own settings.
+
+## 4. NOTES.md owns the project summary; templates/repo/ (active)
+
+2026-12-06. From the HobbyProjectOverview plan (Decision 2 there). Every
+repo gets a NOTES.md: the summary block (what / Status / Next, same
+contract as before), a short "Next steps" list and a dated "Log" of the
+user's notes. The HobbyProjectOverview app reads it and commits notes
+typed in the app to it. TODO.md goes back to being only Claude's capture
+list. Claude reads NOTES.md at the start of a session and adds to its
+Log only notes the user dictates; the summary's Next line mirrors the
+top of "Next steps".
+
+- `templates/repo/` holds the standard starting files, so new repos (made
+  by hand or by the app) start the same way. `.gitattributes` is not
+  copied in; `git/attributes` stays the one source.
+- **Migration**: a repo without NOTES.md keeps the summary atop TODO.md,
+  where the WatchLists app still reads it. Repos move over one commit
+  each, on a branch, in the HobbyProjectOverview repo sweep.
+- Supersedes the TODO.md part of #2 ("TODO.md summary").
+- Rejected: keeping the summary in TODO.md and adding notes there. TODO.md
+  is Claude's working list and churns on every branch; the user's notes
+  and the app's commits would conflict with it.
