@@ -44,7 +44,8 @@ rejected) and a CLAUDE.md adapted from the playbook repo.
   once. Never hand-fix EOL diffs.
 - Reuse machine-level git/gh auth (`gh auth status`).
 - Deploys, long-running processes, remote files holding secrets: deployment.md
-$line
+- Home network (NAS hosts, logins, backup NAS): nas-access.md - local only,
+  never copied into the playbook repo (it is public)
 
 ## Decisions
 - Ask via AskUserQuestion, and only on genuine forks (architecture,
