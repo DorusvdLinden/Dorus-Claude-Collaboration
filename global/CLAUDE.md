@@ -44,6 +44,7 @@ rejected) and a CLAUDE.md adapted from the playbook repo.
   once. Never hand-fix EOL diffs.
 - Reuse machine-level git/gh auth (`gh auth status`).
 - Deploys, long-running processes, remote files holding secrets: deployment.md
+$line
 
 ## Decisions
 - Ask via AskUserQuestion, and only on genuine forks (architecture,
