@@ -35,3 +35,12 @@ shows whether both sides match.
   the output (deny JSON or nothing) for every tool it matches.
 - No other code here; docs changes are checked by reading the diff and
   grepping for references the change made stale.
+
+## NOTES.md
+
+- NOTES.md is this repo's status page, read by the HobbyProjectOverview app
+  (format: guides/session-hygiene.md in DorusvdLinden/Dorus-Claude-Collaboration).
+  Keep it accurate: when status or next steps change, update the top
+  summary's Status and Next lines and the Next steps list together, and
+  always refresh it before a merge to main. The Log holds the owner's
+  notes: add only what the owner dictates, never reword earlier entries.
