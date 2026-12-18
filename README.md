@@ -144,5 +144,5 @@ so commits from Windows stop producing whole-file CRLF diffs and
 ## Origin
 
 Started while working on
-[InkyPiZero](https://github.com/DorusvdLinden/InkyPiZero), a Raspberry Pi
+[InkyPiZero](https://github.com/Dorus-Weather/InkyPiZero), a Raspberry Pi
 e-paper weather display - the first `CLAUDE.md` this pattern came from.
