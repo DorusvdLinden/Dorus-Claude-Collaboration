@@ -38,8 +38,8 @@ change. Moved verbatim from `~/.claude/CLAUDE.md` on 2026-11-11.
   not just when a change to it was intended, for any project with a
   visual or rendered output (a screenshot, a mock render, a preview
   image). Cheap to do, and it catches regressions in output nobody was
-  specifically watching for - never delete these, see Artifact
-  preservation.
+  specifically watching for - never delete these outside a cleanup, see
+  Artifact preservation.
 
 ## Artifact preservation (full rules)
 
@@ -48,6 +48,10 @@ change. Moved verbatim from `~/.claude/CLAUDE.md` on 2026-11-11.
   plans (`plans/<task-name>.md`, see Working modes) all belong in the
   repo's own file tree - Claude Code's user-level directory is
   session/environment state, not a place for project record-keeping.
+- **Exception - a cleanup** (asked for, or inside Mode 4 Closure; see
+  working-modes.md): it deletes finished plans and renders no longer
+  valid, after one confirmation of the file list. The rules below apply
+  at all other times.
 - **Never delete a generated artifact (render, screenshot, mockup, sample
   output) because it looks superseded.** Treat every version as a kept
   record of an iteration, not scratch space - if something needs

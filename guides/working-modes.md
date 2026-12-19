@@ -1,18 +1,20 @@
 # Working modes
 
-Read when entering Mode 1 (Plan), Mode 1b (Design) or Mode 3 (Away).
-Moved verbatim from `~/.claude/CLAUDE.md` on 2026-11-11; Mode 1b added
-2026-11-20; Mode 3 self-resume and de-duplication 2026-11-29.
+Read when entering Mode 1 (Plan), Mode 1b (Design), Mode 3 (Away) or
+Mode 4 (Closure), or before a cleanup. Moved verbatim from
+`~/.claude/CLAUDE.md` on 2026-11-11; Mode 1b added 2026-11-20; Mode 3
+self-resume and de-duplication 2026-11-29; Mode 4 and Cleanup 2026-12-19.
 
-Four explicit modes govern how much I act before checking in. Default is
+Five explicit modes govern how much I act before checking in. Default is
 Mode 2 unless you say otherwise or the task itself calls for a different
 one. The modes change *when* confirmation happens, not whether the global
 CLAUDE.md's safety rules (destructive-action confirmation, branch-before-
 editing, merge-to-main only when asked) apply - those hold in all of them.
 Commit/push to the working branch, tested increment by increment, is
 standing-authorized in every mode (Mode 1 only after its plan is
-confirmed; Mode 1b for its design artifacts). Merging to `main` always
-stays gated, whatever the mode.
+confirmed; Mode 1b for its design artifacts). Merging to `main` stays
+gated in every mode except at the end of Mode 4, where "close the
+project" is the ask.
 
 ## Mode 1 - Plan (deliberate)
 
@@ -40,7 +42,8 @@ architecturally significant / ambiguous / hard-to-reverse work.
   written either way (the branch guard hook exempts `plans/*.md` and
   `SPEC.md` on `main`).
 - Exit by presenting the final plan for confirmation - save it to
-  `plans/<task-name>.md` in the repo as the durable record, not just
+  `plans/<task-name>.md` in the repo as the durable record (until a
+  cleanup deletes it once finished), not just
   Claude Code's internal plan-mode state - then move into Mode 2 to
   execute it.
 
@@ -170,6 +173,61 @@ runs.
   needing a yes/no before anything ships further (including the merge
   itself).
 
+## Mode 4 - Closure (finish the project)
+
+Trigger: "closure mode", "close the project". A Plan-mode variant: no
+edits before "execute the plan", except the plan file.
+
+Closed means: every open item is done, dropped (with a reason) or a
+**check** - something only the user can verify later. Checks are the only
+open items left in NOTES.md "Next steps", each starting with `Check:` (the
+overview app shows that section). NOTES.md summary:
+`Status (YYYY-MM-DD): closed - <why>` and `Next: none` or
+`Next: remaining checks only`. README describes the final state and how
+to run it again. No branches, worktrees, stashes, open PRs or uncommitted
+changes; `main` pushed. The GitHub repo is never archived.
+
+1. Inventory: `plans/`, TODO.md, NOTES.md Next steps, CHANGES.md entries
+   still pending, IDEAS.md (ask, don't groom), git (branches, worktrees,
+   stashes, PRs, issues), live things (deployed services, scheduled
+   tasks, dashboard entries, keys the project created).
+2. Run a Cleanup (below).
+3. Ask topic by topic (plans, TODO, notes, ideas, git, live), at most 4
+   questions per round. Per item: do now / drop / keep as check / move to
+   another project (into that repo's TODO or IDEAS); real alternatives
+   become the options. Live-infrastructure actions (stop a service,
+   revoke a key) are asked one by one.
+4. Write `plans/closure.md`: the last edits, the drops with reasons, the
+   checks. Wait for "execute the plan".
+5. Execute on `chore/closure`. One CHANGES.md entry "Closure" lists what
+   was dropped and why, so a later reopen doesn't propose it again. The
+   NOTES.md Log stays untouched.
+6. Run a Cleanup again, then re-inventory. Anything found besides the
+   checks goes back to step 3. When clean: merge ("close the project"
+   counts as asking), delete the branch and `plans/closure.md`, and
+   report "N open items, M checks".
+
+## Cleanup (a task, not a mode)
+
+Trigger: "clean up" / "cleanup", in any mode; Closure runs it twice. Not
+a standing step - only on request or inside Closure.
+
+1. Review every `plans/*.md`, NOTES.md (summary and Next steps) and
+   TODO.md.
+2. Knowledge first: anything a finished item taught that is still true
+   goes into the docs before the item is deleted - how it works into
+   README, why it was decided into CHANGES.md, a lesson for any project
+   into a playbook guide.
+3. Delete completed TODO and Next-steps items and finished plans. Git
+   history keeps them; pin CHANGES.md links to a deleted plan to the last
+   commit that had it.
+4. Delete renders no longer valid (showing output the current code no
+   longer produces). Keep the latest render of each view or scenario,
+   and any render a remaining doc links to. Show the file list and get
+   one confirmation for the batch first; mark files that were never
+   committed (those can't be recovered).
+5. Refresh the NOTES.md summary. Never touch the NOTES.md Log or IDEAS.md.
+
 ## Mode-fit defaults
 
 - Ambiguous requirements, new architecture, hard-to-reverse work ->
@@ -179,6 +237,7 @@ runs.
   enter it when asked).
 - Routine implementation, bug fixes, well-scoped tasks -> Mode 2.
 - Stepping away, overnight/weekend runs, cron/scheduled work -> Mode 3.
+- Finishing or shelving a project -> Mode 4 (only when asked).
 
 ## Decision defaults per mode
 
@@ -186,4 +245,5 @@ runs.
   record the fork in the design as an open question with a recommended
   default rather than stubbing both) and Mode 2's fallback;
   Mode 3 defers most forks to a multiple-version build and an
-  end-of-session debrief instead of asking mid-session.
+  end-of-session debrief instead of asking mid-session; Mode 4 asks about
+  every open item, topic by topic.

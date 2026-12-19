@@ -1,7 +1,7 @@
 # Notes
 
 - **Dorus-Claude-Collaboration**: personal playbook of how Claude works across projects - a short global CLAUDE.md (deployed to ~/.claude) plus on-demand guides, hooks and the git LF line-ending setup.
-- Status (2026-12-18): NOTES.md standard and templates/repo/ in use; NOTES.md in every registry repo, and the template CLAUDE.md now says to keep it accurate.
+- Status (2026-12-19): Mode 4 Closure and the Cleanup task added to the rules (global/CLAUDE.md, working-modes.md); NOTES.md standard and templates/repo/ in use.
 - Next: try global/install.sh on a second machine.
 
 ## Next steps
