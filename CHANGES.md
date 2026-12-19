@@ -82,3 +82,28 @@ top of "Next steps".
 - Rejected: keeping the summary in TODO.md and adding notes there. TODO.md
   is Claude's working list and churns on every branch; the user's notes
   and the app's commits would conflict with it.
+
+## 5. Mode 4 Closure and the Cleanup task (active)
+
+2026-12-19, plan: [plans/closure-mode.md](plans/closure-mode.md).
+
+- **Mode 4 Closure** ("close the project"): inventory every place open
+  work hides (plans, TODO, NOTES, CHANGES, IDEAS, git, live services and
+  keys), ask topic by topic (do / drop / keep as check / move), plan the
+  last edits, execute, then re-inventory until only checks remain. Drops
+  are recorded in a CHANGES "Closure" entry so a reopen doesn't propose
+  them again. "Close the project" counts as asking to merge; the GitHub
+  repo is never archived.
+- **Checks** live as the only open NOTES.md Next steps, each starting with
+  `Check:`, and the summary says `Status (date): closed - <why>`. Planned
+  as a separate "Remaining checks" section; changed because the
+  HobbyProjectOverview parser only reads "Next steps" (tested with
+  `app/notes.py`).
+- **Cleanup** ("clean up"; a task, not a mode; Closure runs it twice):
+  move what finished items taught into README / CHANGES / guides, then
+  delete completed TODO and Next-steps items, finished plans and renders
+  no longer valid (one confirmation for the file list). Only on request,
+  not before every merge.
+- Rule exceptions this needed: TODO items may be deleted in a cleanup, and
+  the artifact rule allows deleting finished plans and invalid renders in
+  a cleanup. The NOTES.md Log and IDEAS.md stay untouched.

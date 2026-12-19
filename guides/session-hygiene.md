@@ -93,6 +93,10 @@ instructions; these are the additions.)
   - **Next steps** are the user-facing plan; the summary's `Next:` line
     is its first one or two items, so update both together. TODO.md
     stays Claude's longer capture list.
+  - **Closed project** (Mode 4): `Status (YYYY-MM-DD): closed - <why>`,
+    `Next: none` or `Next: remaining checks only`; the only open Next
+    steps are checks, each starting with `Check:`. Tested against the
+    HobbyProjectOverview parser (`app/notes.py`).
   - **Log** holds the user's notes, also typed in the app (which commits
     them). Claude adds a dated entry only to record a note the user
     dictates - never its own progress - and never rewords or prunes
@@ -109,7 +113,7 @@ instructions; these are the additions.)
   in the README - don't scaffold empty doc files upfront.
 - **`IDEAS.md` is the user's own space**, not Claude's to groom. Read it
   for context when relevant; add or restructure entries in it only when
-  asked to - don't apply `TODO.md`'s add/check-off/never-delete
+  asked to - don't apply `TODO.md`'s add/check-off/delete-in-a-cleanup
   discipline here unprompted.
 - **`CHANGES.md` is a numbered log of major decisions with current
   status** (active / superseded-by-\<entry\> / rejected). This is what

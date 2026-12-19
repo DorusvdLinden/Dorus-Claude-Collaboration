@@ -18,8 +18,9 @@ Detail lives in ~/.claude/guides/ - read the named guide when its trigger applie
 ## Artifacts
 - Rendered output: a fresh render after every relevant change.
 - Durable things (renders, specs, plans) live in the repo, in a per-task
-  subfolder. Never delete one once shown or referenced; a new version gets
-  a new name.
+  subfolder. Never delete one once shown or referenced, except in a
+  cleanup (finished plans, renders no longer valid); a new version gets a
+  new name.
 
 ## Project docs
 Every project with its own repo gets, in its first session: README.md
@@ -35,8 +36,8 @@ adapted from the playbook repo. Starting files: playbook templates/repo/.
   before every merge to main. Its Log holds the user's notes: add only
   what the user dictates, never rewrite. An existing repo without
   NOTES.md keeps the summary atop TODO.md; don't create NOTES.md unasked.
-- TODO.md: add rough edges unasked; check items off, never delete unless
-  that one item is asked for.
+- TODO.md: add rough edges unasked; check items off; delete them only when
+  that item is asked for, or in a cleanup.
 
 ## Git
 - Branch first (a hook blocks edits and git commit on main/master) ->
@@ -61,7 +62,7 @@ adapted from the playbook repo. Starting files: playbook templates/repo/.
   touching live infrastructure; stop after repeated failures.
 - State findings and decisions, not the deliberation.
 
-## Working modes (working-modes.md - read on entering 1, 1b or 3)
+## Working modes (working-modes.md - read on entering 1, 1b, 3, 4 or a cleanup)
 - Mode 2 Build is the default. Standing request: a fresh-context subagent
   reviews non-trivial diffs.
 - Mode 1 Plan ("plan", or ambiguous / architectural / hard-to-reverse):
@@ -70,9 +71,17 @@ adapted from the playbook repo. Starting files: playbook templates/repo/.
 - Mode 1b Design ("design mode"): the plan as a skeleton that type-checks
   and runs - stubs, types, data formats, todo tests; no logic, no installs.
   Stays until "execute"/"build".
-- Mode 3 Away ("I'll be away", scheduled runs): own branch, hourly self-resume job, forks
-  built side by side in worktrees, decision log, nothing irreversible, one
-  debrief.
+- Mode 3 Away ("I'll be away", scheduled runs): own branch, hourly
+  self-resume job, forks built side by side in worktrees, decision log,
+  nothing irreversible, one debrief.
+- Mode 4 Closure ("closure mode", "close the project"): inventory all open
+  work, ask per topic (do / drop / keep as check / move), plan the last
+  edits, execute, then re-inventory until only checks remain; ends with
+  a merge to main ("close the project" is the ask).
+- Cleanup ("clean up"; a task, not a mode - also run inside closure):
+  review plans, NOTES.md and TODO.md; move what was learned into README /
+  CHANGES / guides, then delete completed items, finished plans and
+  renders no longer valid.
 
 ## Context (session-hygiene.md)
 - Suggest /clear between unrelated tasks, and a fresh session with a better
