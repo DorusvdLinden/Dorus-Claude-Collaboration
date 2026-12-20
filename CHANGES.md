@@ -107,3 +107,29 @@ top of "Next steps".
 - Rule exceptions this needed: TODO items may be deleted in a cleanup, and
   the artifact rule allows deleting finished plans and invalid renders in
   a cleanup. The NOTES.md Log and IDEAS.md stay untouched.
+
+## 6. Full parallel structure for Mistral Vibe (active)
+
+2026-12-20, plan: [plans/vibe-parallel-structure.md](plans/vibe-parallel-structure.md).
+
+The repo now syncs to both `~/.claude/` (Claude Code) and `~/.vibe/`
+(Mistral Vibe). Decisions:
+
+- **Separate guide files**: `guides/` stays Claude-specific (unchanged);
+  `guides/vibe/` holds Vibe-adapted versions. Rejected: neutralizing the
+  existing guides to be tool-agnostic (loses tool-specific hints like
+  `/clear` vs `/new`, `CronCreate` vs `cron` tool).
+- **No Vibe hooks**: AGENTS.md instructions are sufficient. Rejected:
+  porting `block-main-mutations.js` and `stage-ideas-md.js` to Vibe's
+  `hooks.toml` format (different hook system, more maintenance for
+  marginal benefit).
+- **Two install scripts**: `global/install.sh` (Claude, unchanged) and
+  `global/install-vibe.sh` (Vibe, new). Rejected: one script handling
+  both (couples two mostly-independent concerns).
+- **File naming**: Vibe loads `~/.vibe/AGENTS.md` (plural), not
+  `AGENT.md`. The existing `~/.vibe/AGENT.md` was renamed to
+  `~/.vibe/AGENTS.md`.
+
+New files: `global/AGENTS.md`, `global/install-vibe.sh`,
+`guides/vibe/{deployment,session-hygiene,verification,working-modes}.md`,
+`templates/repo/AGENTS.md`.

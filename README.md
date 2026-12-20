@@ -1,49 +1,60 @@
 # Dorus-Claude-Collaboration
 
-A personal, evolving playbook for how Claude should work across projects -
-not project-specific instructions, but the workflow patterns that turned
-out to matter regardless of what's being built.
+A personal, evolving playbook for how Claude Code and Mistral Vibe should
+work across projects - not project-specific instructions, but the workflow
+patterns that turned out to matter regardless of what's being built.
 
 ## What's here
 
-[global/CLAUDE.md](./global/CLAUDE.md) - the global rules, deployed as
-`~/.claude/CLAUDE.md`. Kept short (~70 lines) because it is loaded into
-every session: verify, artifacts, project docs, git, decisions, working
-modes (summary), context. Each section points to a guide for the detail.
+[global/CLAUDE.md](./global/CLAUDE.md) - the global rules for Claude Code,
+deployed as `~/.claude/CLAUDE.md`. Kept short (~70 lines) because it is
+loaded into every session: verify, artifacts, project docs, git, decisions,
+working modes (summary), context. Each section points to a guide for the
+detail.
 
-[global/install.sh](./global/install.sh) - sets up a machine (or updates
-it): copies `global/CLAUDE.md`, `guides/` and `hooks/` into `~/.claude`,
-and merges [global/settings.hooks.json](./global/settings.hooks.json)
+[global/AGENTS.md](./global/AGENTS.md) - the global rules for Mistral Vibe,
+deployed as `~/.vibe/AGENTS.md`. Same structure, adapted for Vibe's
+conventions (AGENTS.md naming, `/clear`/`/new`, `cron` tool, etc.).
+
+[global/install.sh](./global/install.sh) - sets up a machine for Claude
+Code (or updates it): copies `global/CLAUDE.md`, `guides/` and `hooks/`
+into `~/.claude`, and merges [global/settings.hooks.json](./global/settings.hooks.json)
 (the hook wiring) into `~/.claude/settings.json` while keeping that
-machine's permissions, model and other hooks. It backs up whatever it
-replaces to `~/.claude/backups/` and is safe to re-run; `--dry-run` only
-shows what would change. On a new machine:
+machine's permissions, model and other hooks.
+
+[global/install-vibe.sh](./global/install-vibe.sh) - sets up a machine for
+Mistral Vibe (or updates it): copies `global/AGENTS.md` and `guides/vibe/`
+into `~/.vibe`. No hook wiring (AGENTS.md instructions are sufficient for
+Vibe). Both scripts back up whatever they replace and are safe to re-run;
+`--dry-run` only shows what would change. On a new machine:
 
 ```bash
 git clone https://github.com/DorusvdLinden/Dorus-Claude-Collaboration
 cd Dorus-Claude-Collaboration
 global/install.sh               # Claude rules, guides, hooks
+global/install-vibe.sh          # Vibe rules, guides
 git/setup-line-endings.sh       # LF line endings (once per machine)
 ```
 
-Needs bash (Git Bash on Windows) and node.
+Needs bash (Git Bash on Windows) and node (Claude hooks only).
 
 [CLAUDE.md](./CLAUDE.md) - this repo's own project rules: what syncs to
-`~/.claude` and how, how to edit the rules, how to test the hooks.
+`~/.claude` and `~/.vibe` and how, how to edit the rules, how to test the
+hooks.
 
 Project docs: [NOTES.md](./NOTES.md) (summary, next steps, notes log),
-[TODO.md](./TODO.md) (Claude's capture list), [IDEAS.md](./IDEAS.md) (the user's),
+[TODO.md](./TODO.md) (the agent's capture list), [IDEAS.md](./IDEAS.md) (the user's),
 [CHANGES.md](./CHANGES.md) (numbered decisions) and [plans/](./plans/)
 (confirmed plans).
 
 [templates/](./templates/) - starting files: `templates/repo/` is the
 standard doc set for a new repo (README, NOTES, TODO, IDEAS, CHANGES,
-CLAUDE.md). NOTES.md is the project's status page (summary, next steps,
-the user's notes log), to be read and edited by the HobbyProjectOverview
-app (planned).
+CLAUDE.md for Claude projects, AGENTS.md for Vibe projects). NOTES.md is
+the project's status page (summary, next steps, the user's notes log), to
+be read and edited by the HobbyProjectOverview app (planned).
 
-[guides/](./guides/) - the situational detail, read on demand when its
-trigger applies (not loaded automatically):
+[guides/](./guides/) - the situational detail for Claude Code, read on
+demand when its trigger applies (not loaded automatically):
 
 - [working-modes.md](./guides/working-modes.md) - full Plan / Design /
   Build / Away / Closure rules, the Cleanup task, mode-fit defaults; read
@@ -59,40 +70,51 @@ trigger applies (not loaded automatically):
   `CLAUDE.md`, hooks for zero-exception rules, `/clear`, image batching,
   memory scope, full project-doc rules.
 
+[guides/vibe/](./guides/vibe/) - the same four guides adapted for Mistral
+Vibe (Vibe-specific commands, tools, and conventions). Synced to
+`~/.vibe/guides/` by `global/install-vibe.sh`.
+
 The split (2026-11-11) moved text verbatim; the pre-split single file is in
 git history. Don't put the guides in `~/.claude/rules/` - Claude Code loads
 that folder automatically, which would undo the saving.
 
 ## How to use this
 
-**Starting a new project**: skim `global/CLAUDE.md` here, copy the sections that
-apply into the new project's own `CLAUDE.md`, and adapt the generic
-guidance into project-specific specifics there (the exact test command, the
-exact deploy target, the exact doc files to keep current). Don't just point
-a new project at this repo instead of writing its own rules - project
-context (paths, commands, architecture) belongs with the project.
+**Starting a new project**: skim `global/CLAUDE.md` (Claude) or
+`global/AGENTS.md` (Vibe) here, copy the sections that apply into the new
+project's own `CLAUDE.md` or `AGENTS.md`, and adapt the generic guidance
+into project-specific specifics there (the exact test command, the exact
+deploy target, the exact doc files to keep current). Don't just point a new
+project at this repo instead of writing its own rules - project context
+(paths, commands, architecture) belongs with the project.
 
 **Updating this repo**: when a project surfaces a lesson that's clearly
 bigger than that one project - a correction given more than once, or a
 workflow that visibly paid off - bring it back here in generalized form.
 Strip anything project-specific (file paths, tech stack, exact commands)
 before adding it; if it can't be stated without naming a specific project's
-details, it probably belongs in that project's `CLAUDE.md` instead, not
-here.
+details, it probably belongs in that project's `CLAUDE.md`/`AGENTS.md`
+instead, not here.
 
-**Global default**: `global/CLAUDE.md` is copied to `~/.claude/CLAUDE.md`,
-where Claude Code applies it as the default for every session across every
-project, underneath whatever project-specific `CLAUDE.md` is present, and
-`guides/` is copied to `~/.claude/guides/` (the global file links there).
-After any change here, re-copy both to keep them in sync - when Claude
-changes either side, it asks whether to re-sync the other rather than
-doing it silently (a project hook in `.claude/` reminds it after edits to
-`global/CLAUDE.md`, `guides/` or `hooks/`). The standing authorizations in
-the global file (commit/push, branch-before-editing) carry over to every
-project through that copy, so a project's own `CLAUDE.md` only adds
-project specifics. Until 2026-11-29 the global text sat in this repo's
-root `CLAUDE.md`; it moved so this repo could have project rules of its
-own (CHANGES #2).
+**Global default (Claude)**: `global/CLAUDE.md` is copied to
+`~/.claude/CLAUDE.md`, where Claude Code applies it as the default for
+every session across every project, underneath whatever project-specific
+`CLAUDE.md` is present, and `guides/` is copied to `~/.claude/guides/`
+(the global file links there). After any change here, re-copy both to keep
+them in sync - when Claude changes either side, it asks whether to re-sync
+the other rather than doing it silently (a project hook in `.claude/`
+reminds it after edits to `global/CLAUDE.md`, `guides/` or `hooks/`). The
+standing authorizations in the global file (commit/push,
+branch-before-editing) carry over to every project through that copy, so a
+project's own `CLAUDE.md` only adds project specifics. Until 2026-11-29
+the global text sat in this repo's root `CLAUDE.md`; it moved so this repo
+could have project rules of its own (CHANGES #2).
+
+**Global default (Vibe)**: `global/AGENTS.md` is copied to
+`~/.vibe/AGENTS.md`, where Vibe applies it as the default for every session,
+and `guides/vibe/` is copied to `~/.vibe/guides/`. After any change here,
+re-run `global/install-vibe.sh` to keep them in sync. No Vibe hooks - the
+AGENTS.md instructions are sufficient.
 
 **Global hooks**: [hooks/](./hooks/) holds reference copies of the hooks
 deployed to `~/.claude/hooks/` and wired up in `~/.claude/settings.json`,

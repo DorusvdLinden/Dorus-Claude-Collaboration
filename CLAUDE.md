@@ -21,6 +21,17 @@ the hooks into settings.json). After changing one side, ask before
 re-syncing the other - never sync silently. `global/install.sh --dry-run`
 shows whether both sides match.
 
+## Sync with ~/.vibe
+The same pattern for Mistral Vibe:
+- `global/AGENTS.md` -> `~/.vibe/AGENTS.md`
+- `guides/vibe/*` -> `~/.vibe/guides/`
+- `git/attributes` -> `~/.config/git/attributes` (shared with Claude setup)
+
+`global/install-vibe.sh` handles the Vibe sync (backs up first, safe to
+re-run, `--dry-run` shows what would change). No Vibe hooks - the AGENTS.md
+instructions are sufficient. After changing one side, ask before
+re-syncing the other - never sync silently.
+
 ## Editing the rules
 - `global/CLAUDE.md` is loaded into every session: keep it short. For each
   line ask "would removing it cause mistakes?"; situational detail goes in
