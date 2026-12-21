@@ -133,3 +133,24 @@ The repo now syncs to both `~/.claude/` (Claude Code) and `~/.vibe/`
 New files: `global/AGENTS.md`, `global/install-vibe.sh`,
 `guides/vibe/{deployment,session-hygiene,verification,working-modes}.md`,
 `templates/repo/AGENTS.md`.
+
+## 7. Vibe mode schema: two axes instead of a pipeline (active)
+
+2026-12-21, plan: [plans/mode-schema.md](plans/mode-schema.md).
+
+- **Two independent axes** in the Vibe docs only: Definition (Plan,
+  Design - what exists before code) x Cadence (Stepwise, Build, Away -
+  how execution runs). A Definition mode never auto-starts a cadence.
+- **Execution rule**: after a confirmed Plan or Design, "execute the
+  plan" / "execute" / "build" always opens the cadence question
+  (Stepwise / Build / Away, structured question, no default). Direct
+  tasks skip it and default to Build silently. Rejected: keeping the
+  Plan -> Build pipeline (a long autonomous run gives few steering
+  points in Vibe, where queued messages only land at turn boundaries).
+- **Stepwise cadence** ("stepwise", "step by step"): one numbered plan
+  step per turn - do, test, commit, stop, report, wait for "continue".
+- **Named modes** replace Mode 1/1b/2/3/4 in `global/AGENTS.md` and
+  `guides/vibe/`; the Claude-side docs keep the numbered modes.
+  Rejected: renaming both sides (the numbered schema works for Claude).
+- Open: whether Closure's "execute the plan" also opens the cadence
+  question (the plan kept Closure unchanged; user to decide).
