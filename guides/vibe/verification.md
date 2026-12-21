@@ -32,8 +32,8 @@ change. Adapted from the Claude version on 2026-12-20.
   same-session self-review misses. Reserve this for changes where being
   wrong is costly (security, data migrations, anything hard to reverse) -
   it's overhead most changes don't need. This stacks with, rather than
-  replaces, Mode 2/3's lighter subagent review for non-trivial changes
-  (below) - a high-stakes change gets both.
+  replaces, the Build and Away cadences' lighter subagent review for
+  non-trivial changes (below) - a high-stakes change gets both.
 - **Generate a fresh verification artifact after every relevant change**,
   not just when a change to it was intended, for any project with a
   visual or rendered output (a screenshot, a mock render, a preview
@@ -48,7 +48,7 @@ change. Adapted from the Claude version on 2026-12-20.
   plans (`plans/<task-name>.md`, see Working modes) all belong in the
   repo's own file tree - Vibe's user-level directory is
   session/environment state, not a place for project record-keeping.
-- **Exception - a cleanup** (asked for, or inside Mode 4 Closure; see
+- **Exception - a cleanup** (asked for, or inside Closure; see
   working-modes.md): it deletes finished plans and renders no longer
   valid, after one confirmation of the file list. The rules below apply
   at all other times.

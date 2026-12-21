@@ -1,21 +1,33 @@
 # Working modes (Vibe)
 
-Read when entering Mode 1 (Plan), Mode 1b (Design), Mode 3 (Away) or
-Mode 4 (Closure), or before a cleanup. Adapted from the Claude version on
-2026-12-20.
+Read when entering Plan, Design, Stepwise, Away or Closure, or before a
+cleanup.
+Adapted from the Claude version on 2026-12-20; restructured into two
+axes on 2026-12-21 (plan: plans/mode-schema.md).
 
-Five explicit modes govern how much the agent acts before checking in.
-Default is Mode 2 unless you say otherwise or the task itself calls for a
-different one. The modes change *when* confirmation happens, not whether
-the global AGENTS.md's safety rules (destructive-action confirmation,
-branch-before-editing, merge-to-main only when asked) apply - those hold
-in all of them. Commit/push to the working branch, tested increment by
-increment, is standing-authorized in every mode (Mode 1 only after its
-plan is confirmed; Mode 1b for its design artifacts). Merging to `main`
-stays gated in every mode except at the end of Mode 4, where "close the
-project" is the ask.
+Two independent axes govern how much the agent acts before checking in.
+The Definition axis says what exists before code is written (Plan,
+Design); the Cadence axis says how execution runs once there is
+something to execute (Stepwise, Build, Away). A Definition mode never
+auto-starts a cadence - the two choices are made independently.
+Closure and Cleanup are tasks, not modes. The default cadence for
+direct tasks (no plan) is Build.
 
-## Mode 1 - Plan (deliberate)
+The axes change *when* confirmation happens, not whether the global
+AGENTS.md's safety rules (destructive-action confirmation,
+branch-before-editing, merge-to-main only when asked) apply - those
+hold in all of them. Commit/push to the working branch, tested
+increment by increment, is standing-authorized in every mode (Plan
+only after its plan is confirmed; Design for its design artifacts).
+Merging to `main` still happens only when asked - but after any mode
+completes, always offer the merge (at the end of Plan mode, offer
+merging the plan branch; at the end of Closure, "close the project"
+is the ask). After each successful build completion, also offer deploy
+when a target exists.
+
+## Definition modes
+
+### Plan (deliberate)
 
 Trigger: "let's plan this," "plan mode," or automatically for
 architecturally significant / ambiguous / hard-to-reverse work.
@@ -38,14 +50,16 @@ architecturally significant / ambiguous / hard-to-reverse work.
 - Once the plan is confirmed, create a new feature branch before making
   any changes (name reflects the task, e.g. `feature/dark-mode-toggle`).
 - Exit by presenting the final plan for confirmation - save it to
-  `plans/<task-name>.md` in the repo as the durable record - then move
-  into Mode 2 to execute it.
+  `plans/<task-name>.md` in the repo as the durable record, and offer
+  to merge the plan branch to main so the confirmed plan lands there.
+  Execution does not start automatically: "execute the plan" opens the
+  cadence question (below).
 
-## Mode 1b - Design (structure, no logic)
+### Design (structure, no logic)
 
-Trigger: "design mode". Sits between Plan and Build: the plan becomes a
-skeleton in the repo, but nothing works yet. Usually follows a Mode 1 plan;
-can be combined with Mode 3 (away) like Plan can.
+Trigger: "design mode". The plan becomes a skeleton in the repo, but
+nothing works yet. Usually follows a Plan; can be combined with Away
+like Plan can.
 
 Allowed (and expected):
 - Own branch (e.g. `design/<task>`); commit and push the design artifacts
@@ -71,20 +85,52 @@ Not allowed:
 - Network calls other than read-only research; changing settings of other
   programs; installing software; building or packaging releases.
 - Adding dependencies for real - list them in the design (name, version,
-  why) and install in Build.
+  why) and install them during execution in the chosen cadence.
 
-Exit: an explicit "execute" / "build" moves to Mode 2, which fills in the
-stubs and turns the todo tests into real ones. Answering design questions
-or approving parts of the design is not that.
+Exit: an explicit "execute" / "build" opens the cadence question
+(below); the chosen cadence fills in the stubs and turns the todo tests
+into real ones. Answering design questions or approving parts of the
+design is not that.
 
-## Mode 2 - Build (default)
+## Cadence modes
 
-Trigger: everyday tasks by default, or "let's just build this."
+### The cadence question (execution rule)
+
+After a confirmed Plan, Design or Closure plan, "execute the plan" /
+"execute" / "build" ALWAYS opens the cadence question: a structured
+question with the options Stepwise / Build / Away, each with a one-line
+description.
+No default - the word "build" does not directly start Build. Direct
+tasks (no plan) skip the question and default to Build silently.
+
+### Stepwise
+
+Trigger: "stepwise", "step by step" - attaches to a direct task or a
+confirmed plan; also an answer to the cadence question.
+
+- One numbered plan step per turn: do, test, commit, stop, report, wait
+  for "continue".
+- A step that feels too big is a plan-quality problem: smaller steps in
+  the plan, not sub-step pauses.
+- The standing subagent review of non-trivial diffs (see Build) applies
+  per step.
+- A commit per step gives checkpoints; queued messages are checked at
+  every turn boundary, which is Vibe's only steering point - messages
+  sent while the agent runs are delivered at turn boundaries, never
+  mid-turn.
+- The safety rules (destructive-action confirmation, branch-before-
+  editing) hold as in every cadence.
+
+### Build
+
+Default cadence for direct tasks; no trigger of its own ("let's just
+build this" is direct work, which defaults here); also an answer to the
+cadence question.
 
 - Create/switch to a feature branch before the first edit, unless
   already on one suited to this task.
 - Before diving into a moderately-sized task, a quick round of scoping
-  questions (not a full Mode 1 interview) can be worth it if
+  questions (not a full Plan interview) can be worth it if
   requirements are fuzzy - cheaper than guessing wrong and redoing work
   mid-build.
 - Make reasonable, reversible changes without asking step-by-step
@@ -102,10 +148,11 @@ Trigger: everyday tasks by default, or "let's just build this."
   standing request from the user, so it overrides any default against
   spawning subagents unasked.
 
-## Mode 3 - Away (autonomous)
+### Away (autonomous)
 
 Trigger: "I'll be away," "go do X while I'm out," scheduled/overnight
-runs.
+runs; also an answer to the cadence question, in which case the rules
+below apply.
 
 - In the first few minutes before the user leaves, ask any clarifying
   questions needed to scope the session (technical approach, priorities
@@ -139,10 +186,10 @@ runs.
   filesystem) - e.g. `away/dark-mode-css-vars` vs
   `away/dark-mode-context-api` - so the choice on return is a
   comparison, not a guess. Keep the number of parallel versions small
-  (2-3, matching the option-count guidance from Mode 1) and only do
+  (2-3, matching the option-count guidance from Plan) and only do
   this for forks actually worth the extra build time - not every minor
   naming choice.
-- Verify each task the same way Mode 2 does (above) before treating it
+- Verify each task the same way Build does (above) before treating it
   as finished within the session; for longer unattended stretches,
   prefer a deterministic gate - a hook or a `/goal` condition -
   over trusting "looks done," since nothing catches a false completion
@@ -164,10 +211,11 @@ runs.
   needing a yes/no before anything ships further (including the merge
   itself).
 
-## Mode 4 - Closure (finish the project)
+## Closure (a task)
 
-Trigger: "closure mode", "close the project". A Plan-mode variant: no
-edits before "execute the plan", except the plan file.
+Trigger: "closure mode", "close the project". A Plan variant: no edits
+before "execute the plan" (which opens the cadence question), except
+the plan file.
 
 Closed means: every open item is done, dropped (with a reason) or a
 **check** - something only the user can verify later. Checks are the only
@@ -189,7 +237,8 @@ changes; `main` pushed. The GitHub repo is never archived.
    become the options. Live-infrastructure actions (stop a service,
    revoke a key) are asked one by one.
 4. Write `plans/closure.md`: the last edits, the drops with reasons, the
-   checks. Wait for "execute the plan".
+   checks. Wait for "execute the plan" (which opens the cadence
+   question).
 5. Execute on `chore/closure`. One CHANGES.md entry "Closure" lists what
    was dropped and why, so a later reopen doesn't propose it again. The
    NOTES.md Log stays untouched.
@@ -200,8 +249,8 @@ changes; `main` pushed. The GitHub repo is never archived.
 
 ## Cleanup (a task, not a mode)
 
-Trigger: "clean up" / "cleanup", in any mode; Closure runs it twice. Not
-a standing step - only on request or inside Closure.
+Trigger: "clean up" / "cleanup", in any mode; Closure runs it twice.
+Not a standing step - only on request or inside Closure.
 
 1. Review every `plans/*.md`, NOTES.md (summary and Next steps) and
    TODO.md.
@@ -219,22 +268,26 @@ a standing step - only on request or inside Closure.
    committed (those can't be recovered).
 5. Refresh the NOTES.md summary. Never touch the NOTES.md Log or IDEAS.md.
 
-## Mode-fit defaults
+## Fit defaults
 
 - Ambiguous requirements, new architecture, hard-to-reverse work ->
-  start in Mode 1 even if not explicitly requested.
+  start in Plan even if not explicitly requested.
 - A confirmed plan for a new app/module with many parts, where seeing the
-  structure first is cheaper than reworking code -> offer Mode 1b (only
+  structure first is cheaper than reworking code -> offer Design (only
   enter it when asked).
-- Routine implementation, bug fixes, well-scoped tasks -> Mode 2.
-- Stepping away, overnight/weekend runs, cron/scheduled work -> Mode 3.
-- Finishing or shelving a project -> Mode 4 (only when asked).
+- Routine implementation, bug fixes, well-scoped tasks -> direct task,
+  Build cadence.
+- Planned work that should advance in small, steerable turns -> Stepwise
+  cadence.
+- Stepping away, overnight/weekend runs, cron/scheduled work -> Away.
+- Finishing or shelving a project -> Closure (only when asked).
 
-## Decision defaults per mode
+## Decision defaults
 
-- "Ask when it's a genuine fork" is Mode 1's and Mode 1b's norm (in 1b,
+- "Ask when it's a genuine fork" is Plan's and Design's norm (in Design,
   record the fork in the design as an open question with a recommended
-  default rather than stubbing both) and Mode 2's fallback;
-  Mode 3 defers most forks to a multiple-version build and an
-  end-of-session debrief instead of asking mid-session; Mode 4 asks about
-  every open item, topic by topic.
+  default rather than stubbing both) and Build's fallback; Stepwise
+  pauses after every step anyway; Away defers most forks to a
+  multiple-version build and an end-of-session debrief instead of
+  asking mid-session; Closure asks about every open item, topic by
+  topic.

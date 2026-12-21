@@ -47,7 +47,7 @@ off-track, when deciding what to save to memory, or when editing
 
 - **Keep memory scoped to what's actually reusable.** A fact specific to
   one project's tech stack belongs in that project, not here.
-- **A Mode 3 decision log is session output, not memory.** Only persist
+- **An Away decision log is session output, not memory.** Only persist
   an entry from it if it reveals a standing preference or fact that will
   matter next time - the rest is ephemeral task state, already served by
   the end-of-session debrief itself.
@@ -84,7 +84,7 @@ off-track, when deciding what to save to memory, or when editing
   - **Next steps** are the user-facing plan; the summary's `Next:` line
     is its first one or two items, so update both together. TODO.md
     stays the agent's longer capture list.
-  - **Closed project** (Mode 4): `Status (YYYY-MM-DD): closed - <why>`,
+  - **Closed project** (Closure): `Status (YYYY-MM-DD): closed - <why>`,
     `Next: none` or `Next: remaining checks only`; the only open Next
     steps are checks, each starting with `Check:`. Tested against the
     HobbyProjectOverview parser (`app/notes.py`).

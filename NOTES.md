@@ -1,10 +1,11 @@
 # Notes
 
 - **Dorus-Claude-Collaboration**: personal playbook of how Claude and Vibe work across projects - global rules (deployed to ~/.claude and ~/.vibe) plus on-demand guides, hooks and the git LF line-ending setup.
-- Status (2026-12-20): Full parallel structure for Mistral Vibe added (global/AGENTS.md, guides/vibe/, install-vibe.sh, templates/repo/AGENTS.md); Claude setup unchanged.
+- Status (2026-12-21): Vibe mode schema restructured into two axes (Definition x Cadence) plus offer-merge/offer-deploy rule (CHANGES #7-8), merged to main; Claude-side docs unchanged.
 - Next: try global/install.sh and global/install-vibe.sh on a second machine.
 
 ## Next steps
+- [x] merge docs/mode-schema (plan: plans/mode-schema.md).
 - [x] merge the chore/notes-md branches.
 - [x] add Vibe parallel structure (plan: plans/vibe-parallel-structure.md).
 - [ ] try global/install.sh on a second machine.
