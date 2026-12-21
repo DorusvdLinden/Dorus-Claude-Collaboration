@@ -19,8 +19,11 @@ branch-before-editing, merge-to-main only when asked) apply - those
 hold in all of them. Commit/push to the working branch, tested
 increment by increment, is standing-authorized in every mode (Plan
 only after its plan is confirmed; Design for its design artifacts).
-Merging to `main` stays gated everywhere except at the end of Closure,
-where "close the project" is the ask.
+Merging to `main` still happens only when asked - but after any mode
+completes, always offer the merge (at the end of Plan mode, offer
+merging the plan branch; at the end of Closure, "close the project"
+is the ask). After each successful build completion, also offer deploy
+when a target exists.
 
 ## Definition modes
 
@@ -47,9 +50,10 @@ architecturally significant / ambiguous / hard-to-reverse work.
 - Once the plan is confirmed, create a new feature branch before making
   any changes (name reflects the task, e.g. `feature/dark-mode-toggle`).
 - Exit by presenting the final plan for confirmation - save it to
-  `plans/<task-name>.md` in the repo as the durable record. Execution
-  does not start automatically: "execute the plan" opens the cadence
-  question (below).
+  `plans/<task-name>.md` in the repo as the durable record, and offer
+  to merge the plan branch to main so the confirmed plan lands there.
+  Execution does not start automatically: "execute the plan" opens the
+  cadence question (below).
 
 ### Design (structure, no logic)
 

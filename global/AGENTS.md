@@ -114,7 +114,15 @@ adapted from the playbook repo. Starting files: playbook templates/repo/.
 
 &#x20; branch need no asking once tested.
 
-\- Merge to main only when asked; then delete the branch locally and remotely.
+\- Merge to main only when asked - but always offer it after any mode
+
+&#x20; completes (at the end of Plan mode, offer merging the plan branch);
+
+&#x20; then delete the branch locally and remotely.
+
+\- After each successful build completion, offer deploy when a target
+
+&#x20; exists - do not wait to be asked.
 
 \- LF everywhere: a new repo gets the playbook's git/attributes as
 

@@ -155,3 +155,16 @@ New files: `global/AGENTS.md`, `global/install-vibe.sh`,
 - **Closure** (decided 2026-12-21, after the plan): Closure's "execute
   the plan" also opens the cadence question; applied to
   `guides/vibe/working-modes.md` and `global/AGENTS.md` in this branch.
+
+## 8. Offer merge after any mode; offer deploy after build (active)
+
+2026-12-21. Vibe-side only (`global/AGENTS.md`,
+`guides/vibe/working-modes.md`).
+
+- **Merge offer**: merging to main still happens only when asked, but
+  after any mode completes the agent always offers the merge. At the
+  end of Plan mode this includes offering to merge the plan branch, so
+  the confirmed plan lands on main. Reason: after the mode-schema
+  build the agent waited to be asked instead of offering.
+- **Deploy offer**: after each successful build completion, offer
+  deploy when a target exists - do not wait to be asked.
