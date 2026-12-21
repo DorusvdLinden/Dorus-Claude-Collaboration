@@ -132,13 +132,19 @@ adapted from the playbook repo. Starting files: playbook templates/repo/.
 
 
 
-\## Working modes (working-modes.md - read on entering 1, 1b, 3, 4 or a cleanup)
+\## Working modes (working-modes.md - read on entering Plan, Design, Stepwise, Away, Closure or a cleanup)
 
-\- Mode 2 Build is the default. Standing request: a fresh-context subagent
+Two independent axes: Definition (Plan, Design) and Cadence (Stepwise,
 
-&#x20; reviews non-trivial diffs.
+Build, Away). A Definition mode never auto-starts a cadence; direct
 
-\- Mode 1 Plan ("plan", or ambiguous / architectural / hard-to-reverse):
+tasks default to Build silently.
+
+\- Build is the default cadence for direct tasks. Standing request: a
+
+&#x20; fresh-context subagent reviews non-trivial diffs.
+
+\- Plan ("plan mode", or ambiguous / architectural / hard-to-reverse):
 
 &#x20; save the plan to plans/<task>.md; no file edits until an explicit
 
@@ -148,25 +154,33 @@ adapted from the playbook repo. Starting files: playbook templates/repo/.
 
 &#x20; policy; a shell command can still write files, so stay strict.
 
-\- Mode 1b Design ("design mode"): the plan as a skeleton that type-checks
+\- Design ("design mode"): the plan as a skeleton that type-checks and
 
-&#x20; and runs - stubs, types, data formats, todo tests; no logic, no installs.
+&#x20; runs - stubs, types, data formats, todo tests; no logic, no installs.
 
-&#x20; Stays until "execute"/"build".
+\- Execution rule: after a confirmed Plan or Design, "execute the plan" /
 
-\- Mode 3 Away ("I'll be away", scheduled runs): own branch, hourly
+&#x20; "execute" / "build" always opens the cadence question (Stepwise /
 
-&#x20; self-resume job, forks built side by side in worktrees, decision log,
+&#x20; Build / Away, structured question, no default). Direct tasks skip it.
 
-&#x20; nothing irreversible, one debrief.
+\- Stepwise ("stepwise", "step by step"): one numbered plan step per
 
-\- Mode 4 Closure ("closure mode", "close the project"): inventory all open
+&#x20; turn - do, test, commit, stop, report, wait for "continue".
 
-&#x20; work, ask per topic (do / drop / keep as check / move), plan the last
+\- Away ("I'll be away", scheduled runs): own branch, hourly self-resume
 
-&#x20; edits, execute, then re-inventory until only checks remain; ends with
+&#x20; job, forks built side by side in worktrees, decision log, nothing
 
-&#x20; a merge to main ("close the project" is the ask).
+&#x20; irreversible, one debrief.
+
+\- Closure ("closure mode", "close the project"): inventory all open work,
+
+&#x20; ask per topic (do / drop / keep as check / move), plan the last edits,
+
+&#x20; execute, then re-inventory until only checks remain; ends with a merge
+
+&#x20; to main ("close the project" is the ask).
 
 \- Cleanup ("clean up"; a task, not a mode - also run inside closure):
 
