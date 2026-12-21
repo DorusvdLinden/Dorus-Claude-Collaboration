@@ -1,7 +1,7 @@
 # Plan: Vibe mode schema - two axes instead of a pipeline
 
 Date: 2026-12-21
-Status: draft - awaiting review, then "execute the plan"
+Status: executed 2026-12-21 on branch docs/mode-schema
 
 ## Goal
 
@@ -115,12 +115,14 @@ question uses the structured question UI; Closure and Cleanup keep their
 current triggers and rules; the subagent-review standing request applies
 in every cadence.
 
-## Open points for review
+## Open points for review (resolved 2026-12-21)
 
-- Exact trigger wording: "stepwise" vs "step by step" vs both.
-- Whether `README.md`'s Vibe sections need mode-reference updates.
-- Whether `templates/repo/AGENTS.md` mentions modes (rg found none;
-  verify during execution).
+- Trigger wording: both "stepwise" and "step by step" (as in the table).
+- `README.md` Vibe sections: checked - no mode references, unchanged.
+- `templates/repo/AGENTS.md`: checked - no mode references, unchanged.
+- Closure's "execute the plan": decided to also open the cadence
+  question (a deviation from this plan's text); applied in this branch,
+  recorded in CHANGES.md entry 7.
 
 ## Verification
 

@@ -152,5 +152,6 @@ New files: `global/AGENTS.md`, `global/install-vibe.sh`,
 - **Named modes** replace Mode 1/1b/2/3/4 in `global/AGENTS.md` and
   `guides/vibe/`; the Claude-side docs keep the numbered modes.
   Rejected: renaming both sides (the numbered schema works for Claude).
-- Open: whether Closure's "execute the plan" also opens the cadence
-  question (the plan kept Closure unchanged; user to decide).
+- **Closure** (decided 2026-12-21, after the plan): Closure's "execute
+  the plan" also opens the cadence question; applied to
+  `guides/vibe/working-modes.md` and `global/AGENTS.md` in this branch.

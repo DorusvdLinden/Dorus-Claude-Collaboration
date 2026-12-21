@@ -158,11 +158,13 @@ tasks default to Build silently.
 
 &#x20; runs - stubs, types, data formats, todo tests; no logic, no installs.
 
-\- Execution rule: after a confirmed Plan or Design, "execute the plan" /
+\- Execution rule: after a confirmed Plan, Design or Closure plan,
 
-&#x20; "execute" / "build" always opens the cadence question (Stepwise /
+&#x20; "execute the plan" / "execute" / "build" always opens the cadence
 
-&#x20; Build / Away, structured question, no default). Direct tasks skip it.
+&#x20; question (Stepwise / Build / Away, structured question, no default).
+
+&#x20; Direct tasks skip it.
 
 \- Stepwise ("stepwise", "step by step"): one numbered plan step per
 
@@ -178,9 +180,9 @@ tasks default to Build silently.
 
 &#x20; ask per topic (do / drop / keep as check / move), plan the last edits,
 
-&#x20; execute, then re-inventory until only checks remain; ends with a merge
+&#x20; execute via the cadence question, then re-inventory until only checks
 
-&#x20; to main ("close the project" is the ask).
+&#x20; remain; ends with a merge to main ("close the project" is the ask).
 
 \- Cleanup ("clean up"; a task, not a mode - also run inside closure):
 

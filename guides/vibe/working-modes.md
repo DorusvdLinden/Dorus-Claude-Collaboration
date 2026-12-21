@@ -92,9 +92,10 @@ design is not that.
 
 ### The cadence question (execution rule)
 
-After a confirmed Plan or Design, "execute the plan" / "execute" /
-"build" ALWAYS opens the cadence question: a structured question with
-the options Stepwise / Build / Away, each with a one-line description.
+After a confirmed Plan, Design or Closure plan, "execute the plan" /
+"execute" / "build" ALWAYS opens the cadence question: a structured
+question with the options Stepwise / Build / Away, each with a one-line
+description.
 No default - the word "build" does not directly start Build. Direct
 tasks (no plan) skip the question and default to Build silently.
 
@@ -209,7 +210,8 @@ below apply.
 ## Closure (a task)
 
 Trigger: "closure mode", "close the project". A Plan variant: no edits
-before "execute the plan", except the plan file.
+before "execute the plan" (which opens the cadence question), except
+the plan file.
 
 Closed means: every open item is done, dropped (with a reason) or a
 **check** - something only the user can verify later. Checks are the only
@@ -231,7 +233,8 @@ changes; `main` pushed. The GitHub repo is never archived.
    become the options. Live-infrastructure actions (stop a service,
    revoke a key) are asked one by one.
 4. Write `plans/closure.md`: the last edits, the drops with reasons, the
-   checks. Wait for "execute the plan".
+   checks. Wait for "execute the plan" (which opens the cadence
+   question).
 5. Execute on `chore/closure`. One CHANGES.md entry "Closure" lists what
    was dropped and why, so a later reopen doesn't propose it again. The
    NOTES.md Log stays untouched.
