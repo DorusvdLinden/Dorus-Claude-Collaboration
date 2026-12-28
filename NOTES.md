@@ -1,7 +1,7 @@
 # Notes
 
 - **Dorus-Claude-Collaboration**: personal playbook of how Claude and Vibe work across projects - global rules (deployed to ~/.claude and ~/.vibe) plus on-demand guides, hooks and the git LF line-ending setup.
-- Status (2026-12-28): communication-style rules merged to main and synced to ~/.claude and ~/.vibe (CHANGES #9) - communication rules for Vibe + Claude, cadence-question format, Vibe Away self-resume drift fix. Dorus runs /reload in Vibe to pick them up.
+- Status (2026-12-28): communication-style rules merged and synced (CHANGES #9); global/AGENTS.md normalized to clean markdown and synced to ~/.vibe (CHANGES #10). Dorus runs /reload in Vibe to pick up the clean file.
 - Next: try global/install.sh and global/install-vibe.sh on a second machine.
 
 ## Next steps
