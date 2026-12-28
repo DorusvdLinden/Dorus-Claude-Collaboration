@@ -168,3 +168,35 @@ New files: `global/AGENTS.md`, `global/install-vibe.sh`,
   build the agent waited to be asked instead of offering.
 - **Deploy offer**: after each successful build completion, offer
   deploy when a target exists - do not wait to be asked.
+
+## 9. Communication style rules for both tools; Vibe Away drift fix (active)
+
+2026-12-28, plan: [plans/communication-style.md](plans/communication-style.md).
+
+- **Communication rules** in `global/AGENTS.md` ("How to work with me")
+  and `global/CLAUDE.md` ("Decisions"): plain function-oriented wording
+  for Dorus, who does not read code (code references explained in one
+  plain sentence or left out; mechanisms may be named); pros and cons
+  plus a recommendation whenever options or a decision are presented;
+  multiple-choice questions via the structured question tool; a
+  "continue planning" option on plan confirmations. Pronoun rule: "I"
+  and "you" work in plain prose; names ("Dorus", agent name) only where
+  both parties could plausibly be meant - typically multiple-choice
+  options.
+- **Cadence question** (Vibe side): the options carry pros/cons and
+  Vibe states a recommendation; "no default" means no silent cadence
+  pick, not "no recommendation" (decision 2026-12-28).
+- **Claude side included** (decision 2026-12-28, overriding the
+  Vibe-only scope): the same rules in `global/CLAUDE.md` and
+  `guides/working-modes.md` (Mode 1 exit notes the "continue planning"
+  option). The question-tool rule already existed there ("Ask via
+  AskUserQuestion").
+- **Drift fix** (Vibe side): the deployed `~/.vibe/guides/working-modes.md`
+  carried the owner decision of 2026-12-26 (no hourly self-resume in
+  Away mode) that had never landed in the repo; the repo guide now
+  matches it and the `global/AGENTS.md` Away line is corrected. Running
+  `global/install-vibe.sh` would otherwise have overwritten the deployed
+  decision with the stale repo text. The Claude side keeps its hourly
+  self-resume (CronCreate) - the decision was Vibe-specific.
+- **README.md**: the "Kept short (~70 lines)" claim for
+  `global/CLAUDE.md` dropped (already stale at 90 lines).

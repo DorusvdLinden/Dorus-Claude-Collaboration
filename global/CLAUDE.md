@@ -61,6 +61,20 @@ adapted from the playbook repo. Starting files: playbook templates/repo/.
   discarding work, deleting unmerged branches). Name the real risk before
   touching live infrastructure; stop after repeated failures.
 - State findings and decisions, not the deliberation.
+- Communication: write questions and answers for me, not for a code
+  reader - say what a choice or finding means for me and my projects in
+  plain terms. I do not read code: explain what a file, command or code
+  reference does in one plain sentence, or leave the reference out.
+  Mechanisms may be named.
+- When presenting options or a decision, give the pros and cons of each
+  option and state a recommendation with a one-line reason.
+- "I" and "you" work in plain prose - "I" is the speaker, "you" is the
+  addressee, so no names are needed there. In multiple-choice options
+  either party can be the actor ("you do this" reads both ways), so name
+  the parties there: "Dorus" or "Claude". The test is whether both
+  parties could plausibly be meant.
+- When asking me to confirm a plan or decision, include a "continue
+  planning" option, so I can keep refining without confirming.
 
 ## Working modes (working-modes.md - read on entering 1, 1b, 3, 4 or a cleanup)
 - Mode 2 Build is the default. Standing request: a fresh-context subagent

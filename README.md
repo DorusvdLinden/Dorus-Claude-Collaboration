@@ -7,9 +7,9 @@ patterns that turned out to matter regardless of what's being built.
 ## What's here
 
 [global/CLAUDE.md](./global/CLAUDE.md) - the global rules for Claude Code,
-deployed as `~/.claude/CLAUDE.md`. Kept short (~70 lines) because it is
-loaded into every session: verify, artifacts, project docs, git, decisions,
-working modes (summary), context. Each section points to a guide for the
+deployed as `~/.claude/CLAUDE.md`. Kept short because it is loaded into
+every session: verify, artifacts, project docs, git, decisions, working
+modes (summary), context. Each section points to a guide for the
 detail.
 
 [global/AGENTS.md](./global/AGENTS.md) - the global rules for Mistral Vibe,

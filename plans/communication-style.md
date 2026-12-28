@@ -1,8 +1,8 @@
 # Plan: Communication style - clear, function-oriented, named parties
 
 Date: 2026-12-28
-Status: confirmed 2026-12-28 ("execute the plan"); executing on branch
-docs/communication-style
+Status: executed 2026-12-28 on branch docs/communication-style (Away
+cadence); awaiting final merge + sync approval
 
 ## Goal
 
@@ -172,3 +172,26 @@ above); branch name `docs/communication-style`; plan file
 - [ ] Multiple-choice questions (e.g. the cadence question) go through
       the structured question tool.
 - [ ] A plan-confirmation question offers a "continue planning" option.
+
+## Execution log (Away cadence, 2026-12-28)
+
+- Plan committed on docs/communication-style (add41f2); NOTES.md refreshed
+  ahead of the merge (91f342e); plan branch merged to main (bf9a23a) on
+  Dorus's yes; execution continued on the branch.
+- Cadence: Away (Dorus's answer, over Vibe's Build recommendation). No
+  hourly self-resume job created (owner decision 2026-12-26).
+- All planned edits landed and were verified: git diff scope, greps (no
+  stale "hourly self-resume" or "70 lines" claims), repo-vs-deployed
+  diffs, and both install scripts' --dry-run (only the intended files
+  would update; dry runs touched nothing).
+- Judgment call: global/AGENTS.md is stored as escaped markdown
+  (backslash-escaped punctuation, &#x20; entities, a blank line between
+  lines, plain quotes). The new bullets were added in the file's existing
+  style instead of normalizing the file - normalization is outside the
+  confirmed plan's scope. Captured in TODO.md; queued for the debrief.
+- Fixed during execution: the first version of the new AGENTS.md bullets
+  used backslash-quotes; the file's convention is plain quotes. Corrected
+  before commit (grep confirms zero backslash-quotes file-wide).
+- Fresh-context subagent review: no gaps in the rule edits; two gaps in
+  the TODO.md rough-edge item (a wrong backslash-quote claim and a stale
+  line count), both fixed before commit.
