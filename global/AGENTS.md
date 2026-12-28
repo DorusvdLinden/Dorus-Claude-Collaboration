@@ -34,6 +34,38 @@ Detail lives in \~/.vibe/guides/ - read the named guide when its trigger applies
 
 \- Prefer small, focused diffs and one logical step per approval.
 
+\- Communication: write questions and answers for me, not for a code
+
+&#x20; reader - say what a choice or finding means for me and my projects in
+
+&#x20; plain terms. I do not read code: explain what a file, command or code
+
+&#x20; reference does in one plain sentence, or leave the reference out.
+
+&#x20; Mechanisms may be named.
+
+\- When presenting options or a decision, give the pros and cons of each
+
+&#x20; option and state a recommendation with a one-line reason.
+
+\- "I" and "you" work in plain prose - "I" is the speaker, "you" is the
+
+&#x20; addressee, so no names are needed there. In multiple-choice options
+
+&#x20; either party can be the actor ("you do this" reads both ways), so name
+
+&#x20; the parties there: "Dorus" or "Vibe". The test is whether both parties
+
+&#x20; could plausibly be meant.
+
+\- Multiple-choice questions go through Vibe's structured question tool,
+
+&#x20; not through plain text.
+
+\- When asking me to confirm a plan or decision, include a "continue
+
+&#x20; planning" option, so I can keep refining without confirming.
+
 
 
 \## Verify
@@ -178,11 +210,11 @@ tasks default to Build silently.
 
 &#x20; turn - do, test, commit, stop, report, wait for "continue".
 
-\- Away ("I'll be away", scheduled runs): own branch, hourly self-resume
+\- Away ("I'll be away", scheduled runs): own branch, no hourly self-resume
 
-&#x20; job, forks built side by side in worktrees, decision log, nothing
+&#x20; (owner decision 2026-12-26), forks built side by side in worktrees,
 
-&#x20; irreversible, one debrief.
+&#x20; decision log, nothing irreversible, one debrief.
 
 \- Closure ("closure mode", "close the project"): inventory all open work,
 

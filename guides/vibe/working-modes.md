@@ -49,7 +49,9 @@ architecturally significant / ambiguous / hard-to-reverse work.
   cluttered by the back-and-forth that produced it.
 - Once the plan is confirmed, create a new feature branch before making
   any changes (name reflects the task, e.g. `feature/dark-mode-toggle`).
-- Exit by presenting the final plan for confirmation - save it to
+- Exit by presenting the final plan for confirmation - the question
+  offers a "continue planning" option, so the user can keep refining
+  without confirming (communication rules in AGENTS.md) - save it to
   `plans/<task-name>.md` in the repo as the durable record, and offer
   to merge the plan branch to main so the confirmed plan lands there.
   Execution does not start automatically: "execute the plan" opens the
@@ -99,9 +101,12 @@ design is not that.
 After a confirmed Plan, Design or Closure plan, "execute the plan" /
 "execute" / "build" ALWAYS opens the cadence question: a structured
 question with the options Stepwise / Build / Away, each with a one-line
-description.
-No default - the word "build" does not directly start Build. Direct
-tasks (no plan) skip the question and default to Build silently.
+description, pros and cons, and Vibe's recommendation with a one-line
+reason (communication rules in AGENTS.md).
+No default - Vibe never silently picks a cadence and the word "build"
+does not directly start Build; a recommendation is allowed (owner
+decision 2026-12-28). Direct tasks (no plan) skip the question and
+default to Build silently.
 
 ### Stepwise
 
@@ -161,21 +166,9 @@ below apply.
   reasonable defaults, per the norm below.
 - Start by creating a dedicated branch - everything for the session
   happens there; `main` stays untouched until reviewed.
-- **Schedule an hourly self-resume** right after creating the branch, so
-  a session that hits the usage limit picks the work up again once the
-  limit resets. Use Vibe's `cron` tool with a recurring job at an
-  off-minute (e.g. `7 * * * *`) and a prompt like: "Away-mode resume:
-  read the decision log and `git status`/branch, then continue the next
-  unfinished task. If everything is done, write the debrief and delete
-  this job."
-  - Jobs fire only while the session is idle - which is the state after
-    a usage-limit stop - so a firing never interrupts work in progress.
-    The prompt must still be idempotent: start from the decision log and
-    git state, and never redo a finished step.
-  - Limits: the job lives only in this session (lost if Vibe closes or
-    the PC sleeps), can fire up to ~30 min late, and expires after 30
-    days. Tell the user this before they leave.
-  - Delete it when writing the debrief.
+- No hourly self-resume (owner decision 2026-12-26): Mistral Vibe does
+  not schedule cron resume jobs in Away mode. The decision log and git
+  state are the resume point when the user returns; do not create one.
 - Push as far as possible without stopping. Use judgment + memory +
   reasonable defaults for anything that would normally be a quick
   check-in.

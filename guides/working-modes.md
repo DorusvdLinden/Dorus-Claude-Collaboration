@@ -41,7 +41,9 @@ architecturally significant / ambiguous / hard-to-reverse work.
 - Claude Code's built-in plan mode is optional; the plan file below is
   written either way (the branch guard hook exempts `plans/*.md` and
   `SPEC.md` on `main`).
-- Exit by presenting the final plan for confirmation - save it to
+- Exit by presenting the final plan for confirmation - the question
+  offers a "continue planning" option, so the user can keep refining
+  without confirming (communication rules in CLAUDE.md) - save it to
   `plans/<task-name>.md` in the repo as the durable record (until a
   cleanup deletes it once finished), not just
   Claude Code's internal plan-mode state - then move into Mode 2 to
