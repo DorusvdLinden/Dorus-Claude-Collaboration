@@ -200,3 +200,16 @@ New files: `global/AGENTS.md`, `global/install-vibe.sh`,
   self-resume (CronCreate) - the decision was Vibe-specific.
 - **README.md**: the "Kept short (~70 lines)" claim for
   `global/CLAUDE.md` dropped (already stale at 90 lines).
+
+## 10. global/AGENTS.md normalized to clean markdown (active)
+
+2026-12-28, branch chore/normalize-agents-md.
+
+The file had been stored as escaped markdown since its creation
+(CHANGES #6): literal backslash-escapes (`\#`, `\-`, `\~`, `\_`),
+`&#x20;` space entities and a blank line between every line - probably
+an escaping accident of the tool that wrote it. Normalized to clean
+markdown, the same format as `global/CLAUDE.md`. Wording unchanged
+(verified: zero backslashes and entities left, word-token count differs
+by exactly the 60 removed entity tokens, full read-through). Future
+edits no longer have to match the escaped style byte-for-byte.
